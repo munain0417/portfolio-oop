@@ -1,0 +1,64 @@
+primary_name: "Yeongmin Lee"
+secondary_name: ""
+navbar_name: "Yeongmin Lee"
+
+positions:
+- name: Undergraduate Student
+- name: Hankuk University of Foreign Studies (HUFS)
+
+email: "qeyong@hufs.ac.kr"
+email_note: "Available until graduation"  # shown under the email; school accounts expire after graduation
+# cv_link: link-to-your-cv-file
+github: munain0417
+instagram: yeongdud17  # Do not include the '@' symbol
+# gscholar: your-google-scholar-id
+# twitter: your_twitter_id  # Do not include the '@' symbol
+# linkedin: your-linked-in-id
+# orcid: 0000-0000-0000-0000
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>
+    Hi, I'm <strong>Yeongmin Lee (이영민)</strong>, an undergraduate at Hankuk University of Foreign Studies (HUFS),
+    majoring in <strong>English Linguistics &amp; Language Technology (ELLT)</strong> with a double major in
+    <strong>Computer Engineering</strong>.
+  </p>
+  <p>
+    I work where language meets computation. Linguistics makes me curious about <em>what</em> models
+    actually represent; computer engineering gives me the tools to look inside them.
+    Lately I've been exploring representation learning and interpretability, most recently
+    by analyzing what individual latent dimensions of an I-JEPA predictor encode.
+  </p>
+
+# portrait-web.jpg = portrait.jpg cropped to a square, resized to 600x600, EXIF stripped.
+# The original portrait.jpg is gitignored (local only, not published).
+portrait_url: /assets/images/photo/portrait-web.jpg
+# portrait_caption: >-
+#   Optional caption shown on hover.
+
+education:
+- name: Hankuk University of Foreign Studies
+  position: >-
+    English Linguistics &amp; Language Technology (ELLT) <br/>
+    Double Major in Computer Engineering
+  date: Mar.2024 - present
+
+research_interests:
+- Natural Language Processing
+- Representation Learning &amp; Self-Supervised Learning
+- Interpretability
+
+# NOTE: English course titles are unofficial translations; check against HUFS official names.
+coursework:
+- name: Machine Learning for English data
+- name: Algorithms
+- name: Linear Algebra
+- name: Basics of Reinforcement Learning
+- name: Special Topics in Artificial Intelligence
+
+skills:
+- Python
+- PyTorch
+- C
+- Linux
+- Git

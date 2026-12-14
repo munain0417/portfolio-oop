@@ -1,0 +1,35 @@
+{%- comment -%}
+Project card for the Projects page. All content comes from the project's front matter
+(_showcase/*.md), which is also what the terminal's `projects` command reads.
+Fields (all optional except title and summary):
+  title, status, role, private (bool), question, summary, highlights (list), tags (list), repo (URL),
+  image (path under /assets/images/projects/), image_alt (required when image is set)
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{% if p.image %}
+<a class="project-img" href="{{ p.image | relative_url }}" target="_blank" rel="noopener" title="Open full size">
+    <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}">
+</a>
+{% endif %}
+<div class="p-4">
+    <h5 class="{% if p.status or p.role %}mb-1{% else %}mb-3{% endif %}">
+        {{ p.title }}
+        {% if p.private %}<i class="fas fa-lock small text-muted ml-1" title="Private repository" aria-label="Private repository"></i>{% endif %}
+    </h5>
+    {% if p.status or p.role %}<p class="small text-muted mb-3">
+        {%- if p.status %}<em>{{ p.status }}</em>{% endif -%}
+        {%- if p.status and p.role %} · {% endif -%}
+        {%- if p.role %}{{ p.role }}{% endif -%}
+    </p>{% endif %}
+    {% if p.question %}<p class="mb-2"><strong>{{ p.question }}</strong></p>{% endif %}
+    <p{% if p.highlights %} class="mb-2"{% endif %}>{{ p.summary }}</p>
+    {% if p.highlights %}
+    <ul class="project-points">
+        {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <div class="d-flex align-items-center flex-wrap">
+        {% for tag in p.tags %}<span class="badge badge-light border font-weight-normal mr-1 mb-1">{{ tag }}</span>{% endfor %}
+        {% if p.repo %}<a class="ml-auto small" href="{{ p.repo }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>{% endif %}
+    </div>
+</div>

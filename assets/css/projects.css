@@ -1,0 +1,28 @@
+/* Project cards (_includes/widgets/project_card.html) */
+
+/* optional figure at the top of the card; click opens it full size */
+.project-img {
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+}
+
+.project-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* optional key points under the summary */
+.project-points {
+    padding-left: 1.1rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.95rem;
+}
+
+.project-points li {
+    margin-bottom: 0.2rem;
+}

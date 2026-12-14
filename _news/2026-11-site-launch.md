@@ -1,0 +1,4 @@
+---
+title: "Launched this website."
+date: 2026-11-26 23:00:00 +0900
+---

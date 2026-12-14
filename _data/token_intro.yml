@@ -1,0 +1,27 @@
+# Token-highlighted intro line shown at the top of "About Me".
+#
+# Boundaries and IDs are REAL values from the GPT-2 BPE tokenizer (tiktoken "gpt2"), not made up.
+# If you change the sentence, recompute them, e.g.:
+#   uv run --with tiktoken python -c "import tiktoken; e=tiktoken.get_encoding('gpt2'); \
+#     s='I study how machines represent language.'; print([(e.decode([i]), i) for i in e.encode(s)])"
+# Note the leading spaces: GPT-2 BPE attaches the space to the following word.
+
+sentence: "I study how machines represent language."
+tokenizer: "GPT-2 BPE"
+tokenizer_url: "https://github.com/openai/tiktoken"
+
+tokens:
+- text: "I"
+  id: 40
+- text: " study"
+  id: 2050
+- text: " how"
+  id: 703
+- text: " machines"
+  id: 8217
+- text: " represent"
+  id: 2380
+- text: " language"
+  id: 3303
+- text: "."
+  id: 13

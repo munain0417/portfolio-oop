@@ -1,0 +1,99 @@
+/* Token-highlighted intro line (About Me). Data: _data/token_intro.yml, markup: _includes/widgets/token_intro.html */
+
+.token-intro {
+    margin-bottom: 1.25rem;
+}
+
+.token-intro-line {
+    font-family: "Source Code Pro", monospace;
+    font-size: 1.2rem;
+    line-height: 2.2;
+    color: #212529;
+}
+
+@media (max-width: 575.98px) {
+    .token-intro-line {
+        font-size: 1rem;
+    }
+}
+
+.token-intro .tok {
+    position: relative;
+    display: inline-block;
+    white-space: pre;          /* keep the leading space that BPE attaches to a word */
+    padding: 0 0.04em;
+    margin-right: 1px;
+    border-radius: 2px;
+    line-height: 1.5;
+    cursor: default;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Two muted slate tones, alternating, so token boundaries read like a selection in a code editor */
+.token-intro .tok-c0 { background-color: #e8ecf1; }
+.token-intro .tok-c1 { background-color: #d6dee8; }
+
+.token-intro .tok:hover,
+.token-intro .tok.is-active {
+    background-color: #c3cfdd;
+    box-shadow: 0 0 0 1px #9aabc1;
+}
+
+/* ID label: a tooltip above the token on hover / tap */
+.token-intro .tok::after {
+    content: attr(data-id);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px);
+    transform: translateX(-50%);
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    background: #343a40;
+    color: #fff;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.token-intro .tok:hover::after,
+.token-intro .tok.is-active::after {
+    opacity: 1;
+}
+
+/* "Show token IDs": every ID shown under its token */
+.token-intro.show-ids .token-intro-line {
+    padding-bottom: 0.9rem;
+}
+
+.token-intro.show-ids .tok::after {
+    bottom: auto;
+    top: calc(100% + 2px);
+    padding: 0;
+    background: none;
+    color: #6c757d;
+    opacity: 1;
+}
+
+.token-intro-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #007bff;
+    font-size: inherit;
+    text-decoration: underline dotted;
+    cursor: pointer;
+}
+
+.token-intro-toggle:hover {
+    color: #0056b3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .token-intro .tok,
+    .token-intro .tok::after {
+        transition: none;
+    }
+}

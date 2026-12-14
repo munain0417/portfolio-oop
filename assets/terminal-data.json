@@ -1,0 +1,31 @@
+---
+layout: null
+---
+{%- comment -%}
+Data for the terminal easter egg (assets/js/terminal.js), generated at build time from the
+same sources the pages use (_data/profile.yml, _showcase/*.md, _news/*.md, _data/token_intro.yml),
+so nothing is written twice. Strings may contain HTML entities; the terminal decodes them.
+{%- endcomment -%}
+{%- assign profile = site.data.profile -%}
+{%- assign projects = site.showcase | where: "show", true | sort: "date" | reverse -%}
+{%- assign news = site.news | sort: "date" | reverse -%}
+{
+  "name": {{ profile.primary_name | jsonify }},
+  "positions": [{% for p in profile.positions %}{{ p.name | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "about": {{ profile.short_bio | replace: "</p>", "&#10;&#10;" | strip_html | strip | jsonify }},
+  "interests": {{ profile.research_interests | jsonify }},
+  "education": [{% for e in profile.education %}{"name": {{ e.name | jsonify }}, "detail": {{ e.position | replace: "<br/>", ";" | strip_html | strip | jsonify }}, "date": {{ e.date | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "courses": [{% for c in profile.coursework %}{"name": {{ c.name | jsonify }}, "note": {{ c.note | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "skills": {{ profile.skills | jsonify }},
+  "contact": {
+    "email": {{ profile.email | encode_email | jsonify }},
+    "email_note": {{ profile.email_note | jsonify }},
+    "github": {% if profile.github %}{{ profile.github | prepend: "https://github.com/" | jsonify }}{% else %}null{% endif %},
+    "instagram": {% if profile.instagram %}{{ profile.instagram | prepend: "https://www.instagram.com/" | append: "/" | jsonify }}{% else %}null{% endif %}
+  },
+  "projects": [{% for p in projects %}
+    {"title": {{ p.title | jsonify }}, "group": {{ p.group | jsonify }}, "status": {{ p.status | jsonify }}, "role": {{ p.role | jsonify }}, "private": {% if p.private %}true{% else %}false{% endif %}, "question": {{ p.question | jsonify }}, "summary": {{ p.summary | jsonify }}, "highlights": {{ p.highlights | jsonify }}, "tags": {{ p.tags | jsonify }}, "repo": {{ p.repo | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],
+  "news": [{% for n in news %}{"date": {{ n.date | date: "%Y-%m-%d" | jsonify }}, "title": {{ n.title | strip_html | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "tokens": {"sentence": {{ site.data.token_intro.sentence | jsonify }}, "tokenizer": {{ site.data.token_intro.tokenizer | jsonify }}, "items": [{% for t in site.data.token_intro.tokens %}[{{ t.text | jsonify }}, {{ t.id }}]{% unless forloop.last %}, {% endunless %}{% endfor %}]}
+}

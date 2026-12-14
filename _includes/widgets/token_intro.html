@@ -1,0 +1,18 @@
+{%- assign ti = site.data.token_intro -%}
+{%- assign ti_count = ti.tokens | size -%}
+<div class="token-intro" data-token-intro>
+    <p class="token-intro-line mb-1">
+        <span class="sr-only">{{ ti.sentence }}</span>
+        <span class="token-intro-tokens" aria-hidden="true">
+            {%- for t in ti.tokens -%}
+            <span class="tok tok-c{{ forloop.index0 | modulo: 2 }}" data-id="{{ t.id }}">{{ t.text | escape }}</span>
+            {%- endfor -%}
+        </span>
+    </p>
+    <div class="token-intro-meta small text-muted">
+        <button type="button" class="token-intro-toggle" aria-pressed="false">Show token IDs</button>
+        <span aria-hidden="true">&middot;</span>
+        {{ ti_count }} tokens,
+        <a href="{{ ti.tokenizer_url }}" target="_blank" rel="noopener">{{ ti.tokenizer }}</a>
+    </div>
+</div>

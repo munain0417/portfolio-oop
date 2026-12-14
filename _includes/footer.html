@@ -1,0 +1,22 @@
+<footer class="footer flex-shrink-0 border-top py-2 mt-5 bg-white small">
+    <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
+        <div class="row my-3">
+            <div class="col-6">
+                <div class="text-muted">
+                    <i>Last updated: {{ "now" | date: "%b %Y" }}</i>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="text-right text-muted">
+                    {{ site.data.display.footer_text }}
+                </div>
+            </div>
+        </div>
+        <div class="vista-only text-muted pb-2" style="font-size: 0.75rem;">
+            Vista mode: style adapted from
+            <a href="https://github.com/luost26/academic-homepage-frutiger-aero" target="_blank" rel="noopener">academic-homepage-frutiger-aero</a> (MIT);
+            background photo by Karen Arnold,
+            <a href="https://www.publicdomainpictures.net/en/view-image.php?image=242003&amp;picture=grass-background" target="_blank" rel="noopener">CC0</a>.
+        </div>
+    </div>
+</footer>
