@@ -27,7 +27,7 @@ short_bio: >-
     I work where language meets computation. Linguistics makes me curious about <em>what</em> models
     actually represent; computer engineering gives me the tools to look inside them.
     Lately I've been exploring representation learning and interpretability, most recently
-    by analyzing what individual latent dimensions of an I-JEPA predictor encode.
+    by using sparse autoencoders to break an I-JEPA predictor's prediction errors down into human-readable concepts.
   </p>
 
 # portrait-web.jpg = portrait.jpg cropped to a square, resized to 600x600, EXIF stripped.
