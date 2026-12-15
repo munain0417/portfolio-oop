@@ -98,6 +98,18 @@ test("정상: ls에 경로가 여럿이면 폴더마다 제목, 앞에 출력한
     assert.deepEqual(run(shell, "ls projects ~"), ["projects:", PROJECTS_LIST, "", "~:", HOME_LIST]);
 });
 
+test("정상: ls는 오류, 파일, 폴더 순서로 찍어서 파일 이름이 폴더 목록 밑에 붙지 않는다", () => {
+    const { shell } = setUp();
+    // a file typed after a folder still comes first: it must not look like a file in that folder
+    assert.deepEqual(run(shell, "ls projects about.txt"), ["about.txt", "", "projects:", PROJECTS_LIST]);
+    assert.deepEqual(run(shell, "ls ~ nope projects/ml-lab.md projects skills.txt"), [
+        `ls: cannot access 'nope': ${NO_SUCH_FILE}`,
+        "projects/ml-lab.md", "skills.txt",
+        "", "~:", HOME_LIST,
+        "", "projects:", PROJECTS_LIST,
+    ]);
+});
+
 test("정상: ls의 폴더 이름은 폴더 스타일 (golden: ls와 같은 조각)", () => {
     const { shell } = setUp();
     const output = new MemoryOutput();
@@ -229,6 +241,21 @@ test("확장: pwd는 commands.js의 객체 하나로 추가되었다 (help에 �
     const output = new MemoryOutput();
     shell.execute("help", output);
     assert.ok(output.text().includes("pwd       show the current folder"));
+});
+
+// ----- the command list -----
+
+test("상태 유지: 명령 목록은 잠겨 있어 명령이 실행 중에 새 명령을 등록할 수 없다", () => {
+    const sneaky = {
+        name: "sneaky", hidden: true,
+        execute(args, { registry }) { registry.register({ name: "injected", description: "should not appear", execute() {} }); },
+    };
+    const { shell, log } = setUp({ commands: [...COMMANDS, sneaky] });
+    const helpBefore = run(shell, "help");
+    assert.deepEqual(run(shell, "sneaky"), ["sneaky: something went wrong. (details in the browser console)"]);
+    assert.match(log.errors[0].message, /locked/);
+    assert.deepEqual(run(shell, "help"), helpBefore);
+    assert.deepEqual(run(shell, "injected"), ["command not found: injected. Type help."]);
 });
 
 // ----- a command that fails -----

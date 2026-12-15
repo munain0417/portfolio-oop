@@ -14,15 +14,19 @@
 //   - lookup ignores case ("HELP" finds help), like the terminal always has
 //   - only registered commands are found: "constructor" or "toString" are not commands
 //   - commands keep the order they were registered in (help and Tab list them in that order)
+//   - once lock() has run, nothing more can be registered: the set of commands is fixed when the terminal
+//     is put together (createShell), and commands, which get the registry to list it, only read it
 
 const NAME = /^[a-z][a-z0-9-]*$/;
 export const ARGUMENT_KINDS = Object.freeze(["path", "directory"]);
 
 export class CommandRegistry {
     #commands = new Map();
+    #locked = false;
 
-    /** Adds a command; throws (and changes nothing) if it is malformed or its name is taken. Returns this. */
+    /** Adds a command; throws (and changes nothing) if the registry is locked, the command is malformed or its name is taken. Returns this. */
     register(command) {
+        if (this.#locked) throw new Error(`the command list is locked; cannot register ${command?.name}`);
         CommandRegistry.#check(command);
         if (this.#commands.has(command.name)) throw new Error(`command already registered: ${command.name}`);
         this.#commands.set(command.name, command);
@@ -45,6 +49,14 @@ export class CommandRegistry {
     }
 
     get size() { return this.#commands.size; }
+
+    /** Makes the registry refuse any further register, for good. Returns this. */
+    lock() {
+        this.#locked = true;
+        return this;
+    }
+
+    get locked() { return this.#locked; }
 
     static #check(command) {
         if (command === null || typeof command !== "object") throw new TypeError("a command must be an object");

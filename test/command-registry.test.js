@@ -84,3 +84,17 @@ test("명령 목록: 숨은 명령은 설명이 없어도 되고, argument는 pa
         .register({ ...visible("cd"), argument: "directory" });
     assert.equal(registry.size, 3);
 });
+
+test("명령 목록: 잠근 뒤에는 어떤 등록도 거부하고 목록은 그대로", () => {
+    const registry = registryLikeBefore();
+    assert.equal(registry.locked, false);
+    assert.equal(registry.lock(), registry);
+    assert.equal(registry.locked, true);
+    assert.throws(() => registry.register(visible("uptime")), /locked/);
+    assert.throws(() => registry.register(null), /locked/);    // refused before the shape is even looked at
+    registry.lock();                                           // locking again changes nothing
+    assert.equal(registry.locked, true);
+    assert.equal(registry.size, 16);
+    assert.equal(registry.find("uptime"), null);
+    assert.equal(registry.complete("").length, 9);              // reading still works
+});

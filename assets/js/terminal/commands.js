@@ -6,10 +6,10 @@
 //   output    where to print (see output.js)
 //   data      terminal-data.json
 //   text      TextCleaner for the data's strings
-//   registry  the CommandRegistry (help lists it)
+//   registry  the CommandRegistry (help lists it); locked, so nothing can be registered from a command
 //   ui        what the page offers: close() and vista (window.siteVista or undefined)
 //   shell     the Shell running the command: its current folder (shell.directory), changeDirectory, location()
-//   fs        the FileSystem (file-system.js); paths are read from shell.directory
+//   fs        the FileSystem (file-system.js), locked; paths are read from shell.directory
 import * as views from "./views.js";
 import { cmd, dir, muted, ok, strong } from "./output.js";
 
@@ -48,20 +48,26 @@ export const COMMANDS = [
                 if (shell.directory.list().length) output.line(...listing(shell.directory));
                 return;
             }
-            // With several paths, each folder's list gets a heading, and a blank line separates it from
-            // the names or lists before it (error lines don't count), as in a real shell.
-            let listed = false;
+            // As in a real shell: errors first, then the files named, then the folders' lists, so a file name
+            // never sits under a folder's list as if it were in it. With several paths each folder's list gets
+            // a heading, and a blank line separates it from what was listed before (error lines don't count).
+            // Within each group the paths keep the order they were typed in (a real shell would sort them).
+            const files = [];
+            const folders = [];
             args.forEach((path) => {
                 const { entry, error } = fs.resolve(path, shell.directory);
-                if (error) { output.line(`ls: cannot access '${path}': ${error}`); return; }
-                if (!entry.isDirectory()) output.line(path);
-                else {
-                    if (args.length > 1) {
-                        if (listed) output.line("");
-                        output.line(path + ":");
-                    }
-                    if (entry.list().length) output.line(...listing(entry));
+                if (error) output.line(`ls: cannot access '${path}': ${error}`);
+                else if (entry.isDirectory()) folders.push({ path, folder: entry });
+                else files.push(path);
+            });
+            files.forEach((path) => output.line(path));
+            let listed = files.length > 0;
+            folders.forEach(({ path, folder }) => {
+                if (args.length > 1) {
+                    if (listed) output.line("");
+                    output.line(path + ":");
                 }
+                if (folder.list().length) output.line(...listing(folder));
                 listed = true;
             });
         },
