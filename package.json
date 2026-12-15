@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-oop",
+  "private": true,
+  "description": "Portfolio site; the terminal easter egg is refactored into objects (OOP assignment).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}

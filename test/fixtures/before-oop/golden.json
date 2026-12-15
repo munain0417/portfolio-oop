@@ -1,0 +1,4084 @@
+{
+  "recordedFrom": "before-oop:assets/js/terminal.js",
+  "data": "test/fixtures/before-oop/terminal-data.json (deployed copy, 2026-12-15)",
+  "scenarios": [
+    {
+      "id": "open-welcome",
+      "group": "열기",
+      "description": "처음 열기 → 데이터 로드 후 환영 문구",
+      "output": [
+        "Welcome, guest. You found the terminal.",
+        "Type help to see what you can do here. (Esc to close)",
+        ""
+      ],
+      "styled": [
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Welcome, guest."
+            ],
+            [
+              "",
+              " You found the terminal."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              " to see what you can do here. "
+            ],
+            [
+              "term-muted",
+              "(Esc to close)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "title": "guest@munain0417: ~",
+        "prompt": "guest@munain0417:~$",
+        "ariaExpanded": "true",
+        "inputFocused": true
+      }
+    },
+    {
+      "id": "open-loading",
+      "group": "열기",
+      "description": "데이터가 오기 전 화면, 그때 입력하면",
+      "output": [
+        "Welcome, guest. You found the terminal.",
+        "Type help to see what you can do here. (Esc to close)",
+        ""
+      ],
+      "styled": [
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Welcome, guest."
+            ],
+            [
+              "",
+              " You found the terminal."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              " to see what you can do here. "
+            ],
+            [
+              "term-muted",
+              "(Esc to close)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "before": [
+          "Loading..."
+        ],
+        "during": [
+          "Loading...",
+          "Loading..."
+        ]
+      }
+    },
+    {
+      "id": "open-fail",
+      "group": "열기",
+      "description": "데이터 로드 실패",
+      "output": [
+        "Could not load terminal data. Please refresh and try again."
+      ],
+      "styled": [
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Could not load terminal data. Please refresh and try again."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "help",
+      "group": "보이는 명령",
+      "description": "help",
+      "output": [
+        "guest@munain0417:~$ help",
+        "Available commands",
+        "help      list available commands",
+        "whoami    who is this?",
+        "about     a short bio",
+        "projects  research and projects",
+        "skills    tools I use",
+        "courses   selected coursework",
+        "contact   how to reach me",
+        "clear     clear the screen",
+        "exit      close the terminal",
+        "",
+        "Tip: Tab completes, ↑/↓ browse history. Some commands are not listed."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " help"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Available commands"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "help      "
+            ],
+            [
+              "term-muted",
+              "list available commands"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "whoami    "
+            ],
+            [
+              "term-muted",
+              "who is this?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "about     "
+            ],
+            [
+              "term-muted",
+              "a short bio"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "projects  "
+            ],
+            [
+              "term-muted",
+              "research and projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "skills    "
+            ],
+            [
+              "term-muted",
+              "tools I use"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "courses   "
+            ],
+            [
+              "term-muted",
+              "selected coursework"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "contact   "
+            ],
+            [
+              "term-muted",
+              "how to reach me"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "clear     "
+            ],
+            [
+              "term-muted",
+              "clear the screen"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "exit      "
+            ],
+            [
+              "term-muted",
+              "close the terminal"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "Tip: Tab completes, ↑/↓ browse history. Some commands are not listed."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "whoami",
+      "group": "보이는 명령",
+      "description": "whoami",
+      "output": [
+        "guest@munain0417:~$ whoami",
+        "Yeongmin Lee",
+        "Undergraduate Student",
+        "Hankuk University of Foreign Studies (HUFS)"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " whoami"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Yeongmin Lee"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Undergraduate Student"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Hankuk University of Foreign Studies (HUFS)"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "about",
+      "group": "보이는 명령",
+      "description": "about",
+      "output": [
+        "guest@munain0417:~$ about",
+        "Hi, I'm Yeongmin Lee (이영민), an undergraduate at Hankuk University of Foreign Studies (HUFS), majoring in English Linguistics & Language Technology (ELLT) with a double major in Computer Engineering.",
+        "",
+        "I work where language meets computation. Linguistics makes me curious about what models actually represent; computer engineering gives me the tools to look inside them. Lately I've been exploring representation learning and interpretability, most recently by using sparse autoencoders to break an I-JEPA predictor's prediction errors down into human-readable concepts.",
+        "",
+        "Research interests",
+        "  - Natural Language Processing",
+        "  - Representation Learning & Self-Supervised Learning",
+        "  - Interpretability"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " about"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Hi, I'm Yeongmin Lee (이영민), an undergraduate at Hankuk University of Foreign Studies (HUFS), majoring in English Linguistics & Language Technology (ELLT) with a double major in Computer Engineering."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "I work where language meets computation. Linguistics makes me curious about what models actually represent; computer engineering gives me the tools to look inside them. Lately I've been exploring representation learning and interpretability, most recently by using sparse autoencoders to break an I-JEPA predictor's prediction errors down into human-readable concepts."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Research interests"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Natural Language Processing"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Representation Learning & Self-Supervised Learning"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Interpretability"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "projects",
+      "group": "보이는 명령",
+      "description": "projects",
+      "output": [
+        "guest@munain0417:~$ projects",
+        "# Research",
+        "Concept-Level Error Analysis of an I-JEPA Predictor  [private repo]  (In progress)",
+        "  Solo project",
+        "  What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?",
+        "  Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error.",
+        "  - 52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline.",
+        "  - The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003).",
+        "  - The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed.",
+        "  tags: Self-Supervised Learning, Interpretability, Sparse Autoencoders, PyTorch",
+        "",
+        "# Projects",
+        "HUFSCARE: Multimodal Cardiovascular Risk Prediction  [private repo]",
+        "  Solo project",
+        "  Do brain MRI and genotypes add value beyond clinical data?",
+        "  Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026.",
+        "  - Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three.",
+        "  - SNPs alone drive dyslipidemia prediction; hypertension draws on all three.",
+        "  - Traced a missing-MRI failure to age information shared across modalities.",
+        "  tags: Multimodal Fusion, Genomics, Healthcare AI",
+        "ml-lab",
+        "  A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch.",
+        "  tags: PyTorch",
+        "  https://github.com/munain0417/ml-lab"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "# Research"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "Concept-Level Error Analysis of an I-JEPA Predictor"
+            ],
+            [
+              "term-muted",
+              "  [private repo]"
+            ],
+            [
+              "term-muted",
+              "  (In progress)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  Solo project"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - 52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003)."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: Self-Supervised Learning, Interpretability, Sparse Autoencoders, PyTorch"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "# Projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "HUFSCARE: Multimodal Cardiovascular Risk Prediction"
+            ],
+            [
+              "term-muted",
+              "  [private repo]"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  Solo project"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Do brain MRI and genotypes add value beyond clinical data?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - SNPs alone drive dyslipidemia prediction; hypertension draws on all three."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Traced a missing-MRI failure to age information shared across modalities."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: Multimodal Fusion, Genomics, Healthcare AI"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "ml-lab"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: PyTorch"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  "
+            ],
+            [
+              "term-link",
+              "https://github.com/munain0417/ml-lab",
+              "https://github.com/munain0417/ml-lab"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "skills",
+      "group": "보이는 명령",
+      "description": "skills",
+      "output": [
+        "guest@munain0417:~$ skills",
+        "Python  ·  PyTorch  ·  C  ·  Linux  ·  Git"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " skills"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Python  ·  PyTorch  ·  C  ·  Linux  ·  Git"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "courses",
+      "group": "보이는 명령",
+      "description": "courses",
+      "output": [
+        "guest@munain0417:~$ courses",
+        "  - Machine Learning for English data",
+        "  - Algorithms",
+        "  - Linear Algebra",
+        "  - Basics of Reinforcement Learning",
+        "  - Special Topics in Artificial Intelligence"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " courses"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Machine Learning for English data"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Algorithms"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Linear Algebra"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Basics of Reinforcement Learning"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Special Topics in Artificial Intelligence"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "contact",
+      "group": "보이는 명령",
+      "description": "contact",
+      "output": [
+        "guest@munain0417:~$ contact",
+        "email      qeyong@hufs.ac.kr  (Available until graduation)",
+        "github     https://github.com/munain0417",
+        "instagram  https://www.instagram.com/yeongdud17/"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " contact"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "email      "
+            ],
+            [
+              "term-link",
+              "qeyong@hufs.ac.kr",
+              "mailto:qeyong@hufs.ac.kr"
+            ],
+            [
+              "term-muted",
+              "  (Available until graduation)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "github     "
+            ],
+            [
+              "term-link",
+              "https://github.com/munain0417",
+              "https://github.com/munain0417"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "instagram  "
+            ],
+            [
+              "term-link",
+              "https://www.instagram.com/yeongdud17/",
+              "https://www.instagram.com/yeongdud17/"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "clear",
+      "group": "보이는 명령",
+      "description": "help 후 clear",
+      "output": [],
+      "styled": [],
+      "observed": {}
+    },
+    {
+      "id": "exit",
+      "group": "보이는 명령",
+      "description": "exit",
+      "output": [
+        "guest@munain0417:~$ exit"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " exit"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "isOpen": false,
+        "ariaExpanded": "false"
+      }
+    },
+    {
+      "id": "ls",
+      "group": "숨은 명령",
+      "description": "ls",
+      "output": [
+        "guest@munain0417:~$ ls",
+        "about.txt   projects/   skills.txt   courses.txt   contact.txt   "
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " ls"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "about.txt   "
+            ],
+            [
+              "term-dir",
+              "projects/   "
+            ],
+            [
+              "",
+              "skills.txt   "
+            ],
+            [
+              "",
+              "courses.txt   "
+            ],
+            [
+              "",
+              "contact.txt   "
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "ls-arg",
+      "group": "숨은 명령",
+      "description": "ls projects",
+      "output": [
+        "guest@munain0417:~$ ls projects",
+        "about.txt   projects/   skills.txt   courses.txt   contact.txt   "
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " ls projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "about.txt   "
+            ],
+            [
+              "term-dir",
+              "projects/   "
+            ],
+            [
+              "",
+              "skills.txt   "
+            ],
+            [
+              "",
+              "courses.txt   "
+            ],
+            [
+              "",
+              "contact.txt   "
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-none",
+      "group": "숨은 명령",
+      "description": "cat",
+      "output": [
+        "guest@munain0417:~$ cat",
+        "cat: missing file operand"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "cat: missing file operand"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-about",
+      "group": "숨은 명령",
+      "description": "cat about.txt",
+      "output": [
+        "guest@munain0417:~$ cat about.txt",
+        "Hi, I'm Yeongmin Lee (이영민), an undergraduate at Hankuk University of Foreign Studies (HUFS), majoring in English Linguistics & Language Technology (ELLT) with a double major in Computer Engineering.",
+        "",
+        "I work where language meets computation. Linguistics makes me curious about what models actually represent; computer engineering gives me the tools to look inside them. Lately I've been exploring representation learning and interpretability, most recently by using sparse autoencoders to break an I-JEPA predictor's prediction errors down into human-readable concepts.",
+        "",
+        "Research interests",
+        "  - Natural Language Processing",
+        "  - Representation Learning & Self-Supervised Learning",
+        "  - Interpretability"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat about.txt"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Hi, I'm Yeongmin Lee (이영민), an undergraduate at Hankuk University of Foreign Studies (HUFS), majoring in English Linguistics & Language Technology (ELLT) with a double major in Computer Engineering."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "I work where language meets computation. Linguistics makes me curious about what models actually represent; computer engineering gives me the tools to look inside them. Lately I've been exploring representation learning and interpretability, most recently by using sparse autoencoders to break an I-JEPA predictor's prediction errors down into human-readable concepts."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Research interests"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Natural Language Processing"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Representation Learning & Self-Supervised Learning"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Interpretability"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-skills",
+      "group": "숨은 명령",
+      "description": "cat skills.txt",
+      "output": [
+        "guest@munain0417:~$ cat skills.txt",
+        "Python  ·  PyTorch  ·  C  ·  Linux  ·  Git"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat skills.txt"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Python  ·  PyTorch  ·  C  ·  Linux  ·  Git"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-dir",
+      "group": "숨은 명령",
+      "description": "cat projects/",
+      "output": [
+        "guest@munain0417:~$ cat projects/",
+        "cat: projects/: Is a directory"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat projects/"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "cat: projects/: Is a directory"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-dir-noslash",
+      "group": "숨은 명령",
+      "description": "cat projects",
+      "output": [
+        "guest@munain0417:~$ cat projects",
+        "cat: projects: No such file or directory"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "cat: projects: No such file or directory"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-missing",
+      "group": "숨은 명령",
+      "description": "cat nope.txt",
+      "output": [
+        "guest@munain0417:~$ cat nope.txt",
+        "cat: nope.txt: No such file or directory"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat nope.txt"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "cat: nope.txt: No such file or directory"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-multi",
+      "group": "숨은 명령",
+      "description": "cat skills.txt nope.txt courses.txt",
+      "output": [
+        "guest@munain0417:~$ cat skills.txt nope.txt courses.txt",
+        "Python  ·  PyTorch  ·  C  ·  Linux  ·  Git",
+        "cat: nope.txt: No such file or directory",
+        "  - Machine Learning for English data",
+        "  - Algorithms",
+        "  - Linear Algebra",
+        "  - Basics of Reinforcement Learning",
+        "  - Special Topics in Artificial Intelligence"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat skills.txt nope.txt courses.txt"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Python  ·  PyTorch  ·  C  ·  Linux  ·  Git"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "cat: nope.txt: No such file or directory"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Machine Learning for English data"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Algorithms"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Linear Algebra"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Basics of Reinforcement Learning"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Special Topics in Artificial Intelligence"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cat-case",
+      "group": "숨은 명령",
+      "description": "cat ABOUT.TXT",
+      "output": [
+        "guest@munain0417:~$ cat ABOUT.TXT",
+        "cat: ABOUT.TXT: No such file or directory"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat ABOUT.TXT"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "cat: ABOUT.TXT: No such file or directory"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cd-none",
+      "group": "숨은 명령",
+      "description": "cd",
+      "output": [
+        "guest@munain0417:~$ cd",
+        "There is only ~ here. It's a small house."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cd"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "There is only ~ here. It's a small house."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cd-projects",
+      "group": "숨은 명령",
+      "description": "cd projects",
+      "output": [
+        "guest@munain0417:~$ cd projects",
+        "# Research",
+        "Concept-Level Error Analysis of an I-JEPA Predictor  [private repo]  (In progress)",
+        "  Solo project",
+        "  What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?",
+        "  Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error.",
+        "  - 52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline.",
+        "  - The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003).",
+        "  - The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed.",
+        "  tags: Self-Supervised Learning, Interpretability, Sparse Autoencoders, PyTorch",
+        "",
+        "# Projects",
+        "HUFSCARE: Multimodal Cardiovascular Risk Prediction  [private repo]",
+        "  Solo project",
+        "  Do brain MRI and genotypes add value beyond clinical data?",
+        "  Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026.",
+        "  - Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three.",
+        "  - SNPs alone drive dyslipidemia prediction; hypertension draws on all three.",
+        "  - Traced a missing-MRI failure to age information shared across modalities.",
+        "  tags: Multimodal Fusion, Genomics, Healthcare AI",
+        "ml-lab",
+        "  A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch.",
+        "  tags: PyTorch",
+        "  https://github.com/munain0417/ml-lab"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cd projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "# Research"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "Concept-Level Error Analysis of an I-JEPA Predictor"
+            ],
+            [
+              "term-muted",
+              "  [private repo]"
+            ],
+            [
+              "term-muted",
+              "  (In progress)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  Solo project"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - 52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003)."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: Self-Supervised Learning, Interpretability, Sparse Autoencoders, PyTorch"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "# Projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "HUFSCARE: Multimodal Cardiovascular Risk Prediction"
+            ],
+            [
+              "term-muted",
+              "  [private repo]"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  Solo project"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Do brain MRI and genotypes add value beyond clinical data?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - SNPs alone drive dyslipidemia prediction; hypertension draws on all three."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Traced a missing-MRI failure to age information shared across modalities."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: Multimodal Fusion, Genomics, Healthcare AI"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "ml-lab"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: PyTorch"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  "
+            ],
+            [
+              "term-link",
+              "https://github.com/munain0417/ml-lab",
+              "https://github.com/munain0417/ml-lab"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cd-projects-slash",
+      "group": "숨은 명령",
+      "description": "cd projects/",
+      "output": [
+        "guest@munain0417:~$ cd projects/",
+        "# Research",
+        "Concept-Level Error Analysis of an I-JEPA Predictor  [private repo]  (In progress)",
+        "  Solo project",
+        "  What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?",
+        "  Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error.",
+        "  - 52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline.",
+        "  - The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003).",
+        "  - The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed.",
+        "  tags: Self-Supervised Learning, Interpretability, Sparse Autoencoders, PyTorch",
+        "",
+        "# Projects",
+        "HUFSCARE: Multimodal Cardiovascular Risk Prediction  [private repo]",
+        "  Solo project",
+        "  Do brain MRI and genotypes add value beyond clinical data?",
+        "  Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026.",
+        "  - Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three.",
+        "  - SNPs alone drive dyslipidemia prediction; hypertension draws on all three.",
+        "  - Traced a missing-MRI failure to age information shared across modalities.",
+        "  tags: Multimodal Fusion, Genomics, Healthcare AI",
+        "ml-lab",
+        "  A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch.",
+        "  tags: PyTorch",
+        "  https://github.com/munain0417/ml-lab"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cd projects/"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "# Research"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "Concept-Level Error Analysis of an I-JEPA Predictor"
+            ],
+            [
+              "term-muted",
+              "  [private repo]"
+            ],
+            [
+              "term-muted",
+              "  (In progress)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  Solo project"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - 52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003)."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: Self-Supervised Learning, Interpretability, Sparse Autoencoders, PyTorch"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "# Projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "HUFSCARE: Multimodal Cardiovascular Risk Prediction"
+            ],
+            [
+              "term-muted",
+              "  [private repo]"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  Solo project"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Do brain MRI and genotypes add value beyond clinical data?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - SNPs alone drive dyslipidemia prediction; hypertension draws on all three."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  - Traced a missing-MRI failure to age information shared across modalities."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: Multimodal Fusion, Genomics, Healthcare AI"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "ml-lab"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "  tags: PyTorch"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "  "
+            ],
+            [
+              "term-link",
+              "https://github.com/munain0417/ml-lab",
+              "https://github.com/munain0417/ml-lab"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cd-dotdot",
+      "group": "숨은 명령",
+      "description": "cd ..",
+      "output": [
+        "guest@munain0417:~$ cd ..",
+        "There is only ~ here. It's a small house."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cd .."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "There is only ~ here. It's a small house."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cd-home",
+      "group": "숨은 명령",
+      "description": "cd ~",
+      "output": [
+        "guest@munain0417:~$ cd ~",
+        "There is only ~ here. It's a small house."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cd ~"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "There is only ~ here. It's a small house."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "cd-file",
+      "group": "숨은 명령",
+      "description": "cd about.txt",
+      "output": [
+        "guest@munain0417:~$ cd about.txt",
+        "There is only ~ here. It's a small house."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cd about.txt"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "There is only ~ here. It's a small house."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "tokens",
+      "group": "숨은 명령",
+      "description": "tokens",
+      "output": [
+        "guest@munain0417:~$ tokens",
+        "$ tokenize --model GPT-2 BPE \"I study how machines represent language.\"",
+        "    40  \"I\"",
+        "  2050  \" study\"",
+        "   703  \" how\"",
+        "  8217  \" machines\"",
+        "  2380  \" represent\"",
+        "  3303  \" language\"",
+        "    13  \".\"",
+        "7 tokens. (Hover the first line of \"About Me\" to see the same IDs.)"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " tokens"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "$ tokenize --model GPT-2 BPE \"I study how machines represent language.\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "    40"
+            ],
+            [
+              "",
+              "  \"I\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "  2050"
+            ],
+            [
+              "",
+              "  \" study\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "   703"
+            ],
+            [
+              "",
+              "  \" how\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "  8217"
+            ],
+            [
+              "",
+              "  \" machines\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "  2380"
+            ],
+            [
+              "",
+              "  \" represent\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "  3303"
+            ],
+            [
+              "",
+              "  \" language\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "    13"
+            ],
+            [
+              "",
+              "  \".\""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "7 tokens. (Hover the first line of \"About Me\" to see the same IDs.)"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "echo",
+      "group": "숨은 명령",
+      "description": "echo hello   world",
+      "output": [
+        "guest@munain0417:~$ echo hello   world",
+        "hello world"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo hello   world"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "hello world"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "echo-empty",
+      "group": "숨은 명령",
+      "description": "echo",
+      "output": [
+        "guest@munain0417:~$ echo",
+        ""
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "sudo-hire",
+      "group": "숨은 명령",
+      "description": "sudo hire-me",
+      "output": [
+        "guest@munain0417:~$ sudo hire-me",
+        "[sudo] password for guest: ********",
+        "Permission granted.",
+        "Candidate is curious, careful, and happy to read the source.",
+        "Opening a contact channel...",
+        "",
+        "email      qeyong@hufs.ac.kr  (Available until graduation)",
+        "github     https://github.com/munain0417",
+        "instagram  https://www.instagram.com/yeongdud17/"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " sudo hire-me"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "[sudo] password for guest: ********"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-ok",
+              "Permission granted."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Candidate is curious, careful, and happy to read the source."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Opening a contact channel..."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "email      "
+            ],
+            [
+              "term-link",
+              "qeyong@hufs.ac.kr",
+              "mailto:qeyong@hufs.ac.kr"
+            ],
+            [
+              "term-muted",
+              "  (Available until graduation)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "github     "
+            ],
+            [
+              "term-link",
+              "https://github.com/munain0417",
+              "https://github.com/munain0417"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "instagram  "
+            ],
+            [
+              "term-link",
+              "https://www.instagram.com/yeongdud17/",
+              "https://www.instagram.com/yeongdud17/"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "sudo-hire-space",
+      "group": "숨은 명령",
+      "description": "sudo hire me",
+      "output": [
+        "guest@munain0417:~$ sudo hire me",
+        "[sudo] password for guest: ********",
+        "Permission granted.",
+        "Candidate is curious, careful, and happy to read the source.",
+        "Opening a contact channel...",
+        "",
+        "email      qeyong@hufs.ac.kr  (Available until graduation)",
+        "github     https://github.com/munain0417",
+        "instagram  https://www.instagram.com/yeongdud17/"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " sudo hire me"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "[sudo] password for guest: ********"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-ok",
+              "Permission granted."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Candidate is curious, careful, and happy to read the source."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Opening a contact channel..."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "email      "
+            ],
+            [
+              "term-link",
+              "qeyong@hufs.ac.kr",
+              "mailto:qeyong@hufs.ac.kr"
+            ],
+            [
+              "term-muted",
+              "  (Available until graduation)"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "github     "
+            ],
+            [
+              "term-link",
+              "https://github.com/munain0417",
+              "https://github.com/munain0417"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "instagram  "
+            ],
+            [
+              "term-link",
+              "https://www.instagram.com/yeongdud17/",
+              "https://www.instagram.com/yeongdud17/"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "sudo-other",
+      "group": "숨은 명령",
+      "description": "sudo rm -rf /",
+      "output": [
+        "guest@munain0417:~$ sudo rm -rf /",
+        "guest is not in the sudoers file. This incident will be reported.",
+        "(Maybe try `sudo hire-me`.)"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " sudo rm -rf /"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "guest is not in the sudoers file. This incident will be reported."
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "(Maybe try `sudo hire-me`.)"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "vista",
+      "group": "숨은 명령",
+      "description": "vista(토글) → vista on → vista off → vista off",
+      "output": [
+        "guest@munain0417:~$ vista",
+        "Aero glass: enabled. Welcome back to 2007.",
+        "guest@munain0417:~$ vista on",
+        "Aero glass: enabled. Welcome back to 2007.",
+        "guest@munain0417:~$ vista off",
+        "Aero glass: disabled. Back to the present.",
+        "guest@munain0417:~$ vista off",
+        "Aero glass: disabled. Back to the present."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " vista"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Aero glass: enabled. Welcome back to 2007."
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " vista on"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Aero glass: enabled. Welcome back to 2007."
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " vista off"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Aero glass: disabled. Back to the present."
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " vista off"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Aero glass: disabled. Back to the present."
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "vistaOn": false
+      }
+    },
+    {
+      "id": "vista-missing",
+      "group": "숨은 명령",
+      "description": "window.siteVista가 없을 때 vista",
+      "output": [
+        "guest@munain0417:~$ vista",
+        "vista: not available"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " vista"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "vista: not available"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "case",
+      "group": "입력 해석",
+      "description": "HELP",
+      "output": [
+        "guest@munain0417:~$ HELP",
+        "Available commands",
+        "help      list available commands",
+        "whoami    who is this?",
+        "about     a short bio",
+        "projects  research and projects",
+        "skills    tools I use",
+        "courses   selected coursework",
+        "contact   how to reach me",
+        "clear     clear the screen",
+        "exit      close the terminal",
+        "",
+        "Tip: Tab completes, ↑/↓ browse history. Some commands are not listed."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " HELP"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Available commands"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "help      "
+            ],
+            [
+              "term-muted",
+              "list available commands"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "whoami    "
+            ],
+            [
+              "term-muted",
+              "who is this?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "about     "
+            ],
+            [
+              "term-muted",
+              "a short bio"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "projects  "
+            ],
+            [
+              "term-muted",
+              "research and projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "skills    "
+            ],
+            [
+              "term-muted",
+              "tools I use"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "courses   "
+            ],
+            [
+              "term-muted",
+              "selected coursework"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "contact   "
+            ],
+            [
+              "term-muted",
+              "how to reach me"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "clear     "
+            ],
+            [
+              "term-muted",
+              "clear the screen"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "exit      "
+            ],
+            [
+              "term-muted",
+              "close the terminal"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "Tip: Tab completes, ↑/↓ browse history. Some commands are not listed."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "spaces",
+      "group": "입력 해석",
+      "description": "   whoami   ",
+      "output": [
+        "guest@munain0417:~$    whoami   ",
+        "Yeongmin Lee",
+        "Undergraduate Student",
+        "Hankuk University of Foreign Studies (HUFS)"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              "    whoami   "
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Yeongmin Lee"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Undergraduate Student"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "Hankuk University of Foreign Studies (HUFS)"
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "unknown",
+      "group": "입력 해석",
+      "description": "foo",
+      "output": [
+        "guest@munain0417:~$ foo",
+        "command not found: foo. Type help."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " foo"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "command not found: foo. Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              "."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "unknown-case",
+      "group": "입력 해석",
+      "description": "Foo bar",
+      "output": [
+        "guest@munain0417:~$ Foo bar",
+        "command not found: Foo. Type help."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " Foo bar"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "command not found: Foo. Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              "."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "empty",
+      "group": "입력 해석",
+      "description": "",
+      "output": [
+        "guest@munain0417:~$ "
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " "
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "blank",
+      "group": "입력 해석",
+      "description": "   ",
+      "output": [
+        "guest@munain0417:~$    "
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              "    "
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "proto",
+      "group": "입력 해석",
+      "description": "constructor",
+      "output": [
+        "guest@munain0417:~$ constructor",
+        "command not found: constructor. Type help."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " constructor"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "command not found: constructor. Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              "."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "proto2",
+      "group": "입력 해석",
+      "description": "toString",
+      "output": [
+        "guest@munain0417:~$ toString",
+        "command not found: toString. Type help."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " toString"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "command not found: toString. Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              "."
+            ]
+          ]
+        }
+      ],
+      "observed": {}
+    },
+    {
+      "id": "hist-nav",
+      "group": "기록",
+      "description": "echo a, b, c 입력 후 ↑ ↑ ↓ ↓ ↓",
+      "output": [
+        "guest@munain0417:~$ echo a",
+        "a",
+        "guest@munain0417:~$ echo b",
+        "b",
+        "guest@munain0417:~$ echo c",
+        "c"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo b"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "b"
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo c"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "c"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "inputAfterEachKey": [
+          "echo c",
+          "echo b",
+          "echo c",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "hist-top",
+      "group": "기록",
+      "description": "1개 기록 후 ↑ 세 번",
+      "output": [
+        "guest@munain0417:~$ echo a",
+        "a"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "inputAfterEachKey": [
+          "echo a",
+          "echo a",
+          "echo a"
+        ]
+      }
+    },
+    {
+      "id": "hist-blank-dup",
+      "group": "기록",
+      "description": "echo a, 빈 줄, 공백 줄, echo a 입력 후 ↑ 세 번",
+      "output": [
+        "guest@munain0417:~$ echo a",
+        "a",
+        "guest@munain0417:~$ ",
+        "guest@munain0417:~$    ",
+        "guest@munain0417:~$ echo a",
+        "a"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " "
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              "    "
+            ]
+          ]
+        },
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "inputAfterEachKey": [
+          "echo a",
+          "echo a",
+          "echo a"
+        ]
+      }
+    },
+    {
+      "id": "hist-max",
+      "group": "기록",
+      "description": "60개 입력 후 ↑를 끝까지",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "distinctEntries": 50,
+        "oldest": "echo 11"
+      }
+    },
+    {
+      "id": "hist-typed-lost",
+      "group": "기록",
+      "description": "입력 중 draft → ↑ → ↓",
+      "output": [
+        "guest@munain0417:~$ echo a",
+        "a"
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " echo a"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "a"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "afterUp": "echo a",
+        "afterDown": ""
+      }
+    },
+    {
+      "id": "hist-unknown",
+      "group": "기록",
+      "description": "없는 명령 입력 후 ↑",
+      "output": [
+        "guest@munain0417:~$ foo",
+        "command not found: foo. Type help."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " foo"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              "command not found: foo. Type "
+            ],
+            [
+              "term-cmd",
+              "help"
+            ],
+            [
+              "",
+              "."
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "afterUp": "foo"
+      }
+    },
+    {
+      "id": "tab-unique",
+      "group": "Tab 자동완성",
+      "description": "\"he\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "help ",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-multi",
+      "group": "Tab 자동완성",
+      "description": "\"c\"에서 Tab",
+      "output": [
+        "guest@munain0417:~$ c",
+        "courses   contact   clear"
+      ],
+      "styled": [
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " c"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "courses   contact   clear"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "input": "c",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-empty",
+      "group": "Tab 자동완성",
+      "description": "\"\"에서 Tab",
+      "output": [
+        "guest@munain0417:~$ ",
+        "help   whoami   about   projects   skills   courses   contact   clear   exit"
+      ],
+      "styled": [
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " "
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "help   whoami   about   projects   skills   courses   contact   clear   exit"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "input": "",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-none",
+      "group": "Tab 자동완성",
+      "description": "\"x\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "x",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-full",
+      "group": "Tab 자동완성",
+      "description": "\"help\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "help ",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-hidden",
+      "group": "Tab 자동완성",
+      "description": "\"l\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "l",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-hidden2",
+      "group": "Tab 자동완성",
+      "description": "\"su\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "su",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-case",
+      "group": "Tab 자동완성",
+      "description": "\"HE\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "HE",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-cat",
+      "group": "Tab 자동완성",
+      "description": "\"cat a\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "cat about.txt",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-cat-all",
+      "group": "Tab 자동완성",
+      "description": "\"cat \"에서 Tab",
+      "output": [
+        "guest@munain0417:~$ cat ",
+        "about.txt   projects/   skills.txt   courses.txt   contact.txt"
+      ],
+      "styled": [
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " cat "
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "about.txt   projects/   skills.txt   courses.txt   contact.txt"
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "input": "cat ",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-cat-multi",
+      "group": "Tab 자동완성",
+      "description": "\"cat p\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "cat projects/",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-cd",
+      "group": "Tab 자동완성",
+      "description": "\"cd p\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "cd projects/",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-ls",
+      "group": "Tab 자동완성",
+      "description": "\"ls a\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "ls a",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-third",
+      "group": "Tab 자동완성",
+      "description": "\"cat about.txt s\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "cat about.txt s",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-cat-dir",
+      "group": "Tab 자동완성",
+      "description": "\"cat projects/\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "cat projects/",
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "tab-loading",
+      "group": "Tab 자동완성",
+      "description": "데이터 로드 전 \"he\"에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "he"
+      }
+    },
+    {
+      "id": "ctrl-l",
+      "group": "단축키",
+      "description": "help 후 입력창에 abc, Ctrl+L",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "input": "abc"
+      }
+    },
+    {
+      "id": "esc",
+      "group": "단축키",
+      "description": "열린 상태에서 Esc",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "isOpen": false
+      }
+    },
+    {
+      "id": "backtick-input",
+      "group": "단축키",
+      "description": "터미널 입력창에서 `",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "isOpen": false,
+        "defaultPrevented": true
+      }
+    },
+    {
+      "id": "backtick-page",
+      "group": "단축키",
+      "description": "닫힌 상태에서 페이지(입력란 아님)에 `",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "isOpen": true
+      }
+    },
+    {
+      "id": "backtick-field",
+      "group": "단축키",
+      "description": "닫힌 상태에서 페이지의 다른 입력란에 `",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "isOpen": false,
+        "defaultPrevented": false
+      }
+    },
+    {
+      "id": "backtick-ctrl",
+      "group": "단축키",
+      "description": "닫힌 상태에서 Ctrl+`",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "isOpen": false
+      }
+    },
+    {
+      "id": "shift-tab",
+      "group": "단축키",
+      "description": "입력창에서 Shift+Tab → 닫기 버튼에서 Tab",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "closeFocusedAfterShiftTab": true,
+        "inputFocusedAfterTab": true
+      }
+    },
+    {
+      "id": "reopen",
+      "group": "단축키",
+      "description": "help → Esc → 다시 열기: 출력·기록 유지, 데이터 재요청 없음",
+      "output": [
+        "guest@munain0417:~$ help",
+        "Available commands",
+        "help      list available commands",
+        "whoami    who is this?",
+        "about     a short bio",
+        "projects  research and projects",
+        "skills    tools I use",
+        "courses   selected coursework",
+        "contact   how to reach me",
+        "clear     clear the screen",
+        "exit      close the terminal",
+        "",
+        "Tip: Tab completes, ↑/↓ browse history. Some commands are not listed."
+      ],
+      "styled": [
+        {
+          "className": "term-line term-echo",
+          "parts": [
+            [
+              "term-prompt",
+              "guest@munain0417:~$"
+            ],
+            [
+              "",
+              " help"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-strong",
+              "Available commands"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "help      "
+            ],
+            [
+              "term-muted",
+              "list available commands"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "whoami    "
+            ],
+            [
+              "term-muted",
+              "who is this?"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "about     "
+            ],
+            [
+              "term-muted",
+              "a short bio"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "projects  "
+            ],
+            [
+              "term-muted",
+              "research and projects"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "skills    "
+            ],
+            [
+              "term-muted",
+              "tools I use"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "courses   "
+            ],
+            [
+              "term-muted",
+              "selected coursework"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "contact   "
+            ],
+            [
+              "term-muted",
+              "how to reach me"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "clear     "
+            ],
+            [
+              "term-muted",
+              "clear the screen"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-cmd",
+              "exit      "
+            ],
+            [
+              "term-muted",
+              "close the terminal"
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "className": "term-line",
+          "parts": [
+            [
+              "term-muted",
+              "Tip: Tab completes, ↑/↓ browse history. Some commands are not listed."
+            ]
+          ]
+        }
+      ],
+      "observed": {
+        "linesBefore": 13,
+        "linesAfter": 13,
+        "historyUp": "help",
+        "isOpen": true,
+        "fetchCount": 1
+      }
+    },
+    {
+      "id": "opener-toggle",
+      "group": "단축키",
+      "description": ">_ 버튼 두 번 클릭",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "isOpen": false
+      }
+    }
+  ]
+}
