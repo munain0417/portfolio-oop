@@ -50,16 +50,18 @@ export class Session {
 
 /**
  * Each scenario starts on a fresh page with the terminal opened by its button.
+ * Scenarios that only enter lines list them in `lines`, and Tab scenarios give the `typed` value, so the
+ * same cases can also run against Shell alone, without a page (test/shell.test.js).
  * Unless keepWelcome is set, the welcome text is cleared first so only the scenario's own output is kept.
  * run(session) may return observations (input value, open state, ...) that are recorded with the output.
  */
 const S = (id, group, description, run, options = {}) => ({ id, group, description, run, ...options });
-const command = (id, line, group) => S(id, group, line, (s) => { s.submit(line); });
+const command = (id, line, group) => S(id, group, line, (s) => { s.submit(line); }, { lines: [line] });
 const tab = (id, typed) => S(id, "Tab 자동완성", `"${typed}"에서 Tab`, (s) => {
     s.input.value = typed;
     const event = s.key("Tab");
     return { input: s.input.value, defaultPrevented: event.defaultPrevented };
-});
+}, { typed });
 const pressUpRepeatedly = (s, times) => {
     const seen = [];
     for (let i = 0; i < times; i++) { s.key("ArrowUp"); seen.push(s.input.value); }
@@ -86,11 +88,11 @@ export const SCENARIOS = [
 
     // ----- commands listed in help -----
     ...["help", "whoami", "about", "projects", "skills", "courses", "contact"].map((c) => command(c, c, "보이는 명령")),
-    S("clear", "보이는 명령", "help 후 clear", (s) => { s.submit("help"); s.submit("clear"); }),
+    S("clear", "보이는 명령", "help 후 clear", (s) => { s.submit("help"); s.submit("clear"); }, { lines: ["help", "clear"] }),
     S("exit", "보이는 명령", "exit", (s) => {
         s.submit("exit");
         return { isOpen: s.isOpen, ariaExpanded: s.page.opener.getAttribute("aria-expanded") };
-    }),
+    }, { lines: ["exit"] }),
 
     // ----- hidden commands -----
     ...[
@@ -107,9 +109,9 @@ export const SCENARIOS = [
     S("vista", "숨은 명령", "vista(토글) → vista on → vista off → vista off", (s) => {
         ["vista", "vista on", "vista off", "vista off"].forEach((line) => s.submit(line));
         return { vistaOn: s.page.vistaState.on };
-    }),
+    }, { lines: ["vista", "vista on", "vista off", "vista off"] }),
     S("vista-missing", "숨은 명령", "window.siteVista가 없을 때 vista", (s) => { s.submit("vista"); },
-        { page: { vista: false } }),
+        { page: { vista: false }, lines: ["vista"] }),
 
     // ----- how a line is read -----
     ...[
