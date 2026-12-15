@@ -1,0 +1,155 @@
+{
+  "name": "Yeongmin Lee",
+  "positions": [
+    "Undergraduate Student",
+    "Hankuk University of Foreign Studies (HUFS)"
+  ],
+  "about": "Hi, I'm Yeongmin Lee (이영민), an undergraduate at Hankuk University of Foreign Studies (HUFS),\n  majoring in English Linguistics &amp; Language Technology (ELLT) with a double major in\n  Computer Engineering.\n&#10;&#10; \n  I work where language meets computation. Linguistics makes me curious about what models\n  actually represent; computer engineering gives me the tools to look inside them.\n  Lately I've been exploring representation learning and interpretability, most recently\n  by using sparse autoencoders to break an I-JEPA predictor's prediction errors down into human-readable concepts.\n&#10;&#10;",
+  "interests": [
+    "Natural Language Processing",
+    "Representation Learning &amp; Self-Supervised Learning",
+    "Interpretability"
+  ],
+  "education": [
+    {
+      "name": "Hankuk University of Foreign Studies",
+      "detail": "English Linguistics &amp; Language Technology (ELLT) ; Double Major in Computer Engineering",
+      "date": "Mar.2024 - present"
+    }
+  ],
+  "courses": [
+    {
+      "name": "Machine Learning for English data",
+      "note": null
+    },
+    {
+      "name": "Algorithms",
+      "note": null
+    },
+    {
+      "name": "Linear Algebra",
+      "note": null
+    },
+    {
+      "name": "Basics of Reinforcement Learning",
+      "note": null
+    },
+    {
+      "name": "Special Topics in Artificial Intelligence",
+      "note": null
+    }
+  ],
+  "skills": [
+    "Python",
+    "PyTorch",
+    "C",
+    "Linux",
+    "Git"
+  ],
+  "contact": {
+    "email": "qeyong@hufs.ac.kr",
+    "email_note": "Available until graduation",
+    "github": "https://github.com/munain0417",
+    "instagram": "https://www.instagram.com/yeongdud17/"
+  },
+  "projects": [
+    {
+      "title": "Concept-Level Error Analysis of an I-JEPA Predictor",
+      "slug": "jepa-latent-dimensions",
+      "group": "Research",
+      "status": "In progress",
+      "role": "Solo project",
+      "private": true,
+      "question": "What does a frozen I-JEPA predictor get wrong, and does it know where it will be wrong?",
+      "summary": "Encodes the predictions of a frozen I-JEPA ViT-H/14 predictor and their targets with one shared TopK sparse autoencoder, and reads the difference between the two codes as a concept-level breakdown of the prediction error.",
+      "highlights": [
+        "52% of the error is one direction: predictions shrink toward the mean. Beyond it, 8 SAE concepts explain 17.9% more, 1.37× the strongest baseline.",
+        "The predictor misses local structure such as edges and gaps, and over-predicts object parts, background and texture (frequency-stratified permutation p ≤ 0.003).",
+        "The prediction norm alone ranks per-patch error (Spearman 0.663) and no trained head beat it, but it cannot say which concepts were missed."
+      ],
+      "tags": [
+        "Self-Supervised Learning",
+        "Interpretability",
+        "Sparse Autoencoders",
+        "PyTorch"
+      ],
+      "repo": null
+    },
+    {
+      "title": "HUFSCARE: Multimodal Cardiovascular Risk Prediction",
+      "slug": "cardiovascular-disease-prediction",
+      "group": "Projects",
+      "status": null,
+      "role": "Solo project",
+      "private": true,
+      "question": "Do brain MRI and genotypes add value beyond clinical data?",
+      "summary": "Combines clinical, brain MRI and SNP data from a synthetic KoGES-based educational dataset to predict hypertension and dyslipidemia, and measures each modality's contribution. Built for the KNIH-KSBi Healthcare AI Challenge 2026.",
+      "highlights": [
+        "Hypertension-or-dyslipidemia AUROC: 0.75 with clinical data alone, 0.85 with all three.",
+        "SNPs alone drive dyslipidemia prediction; hypertension draws on all three.",
+        "Traced a missing-MRI failure to age information shared across modalities."
+      ],
+      "tags": [
+        "Multimodal Fusion",
+        "Genomics",
+        "Healthcare AI"
+      ],
+      "repo": null
+    },
+    {
+      "title": "ml-lab",
+      "slug": "ml-lab",
+      "group": "Projects",
+      "status": null,
+      "role": null,
+      "private": false,
+      "question": null,
+      "summary": "A personal sandbox for implementing and experimenting with ML/DL concepts in PyTorch.",
+      "highlights": null,
+      "tags": [
+        "PyTorch"
+      ],
+      "repo": "https://github.com/munain0417/ml-lab"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-11-26",
+      "title": "Launched this website."
+    }
+  ],
+  "tokens": {
+    "sentence": "I study how machines represent language.",
+    "tokenizer": "GPT-2 BPE",
+    "items": [
+      [
+        "I",
+        40
+      ],
+      [
+        " study",
+        2050
+      ],
+      [
+        " how",
+        703
+      ],
+      [
+        " machines",
+        8217
+      ],
+      [
+        " represent",
+        2380
+      ],
+      [
+        " language",
+        3303
+      ],
+      [
+        ".",
+        13
+      ]
+    ]
+  }
+}

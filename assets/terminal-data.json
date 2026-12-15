@@ -5,6 +5,7 @@ layout: null
 Data for the terminal easter egg (assets/js/terminal/), generated at build time from the
 same sources the pages use (_data/profile.yml, _showcase/*.md, _news/*.md, _data/token_intro.yml),
 so nothing is written twice. Strings may contain HTML entities; the terminal decodes them.
+A project's slug is its _showcase file name without .md; the terminal shows it as projects/<slug>.md.
 {%- endcomment -%}
 {%- assign profile = site.data.profile -%}
 {%- assign projects = site.showcase | where: "show", true | sort: "date" | reverse -%}
@@ -24,7 +25,7 @@ so nothing is written twice. Strings may contain HTML entities; the terminal dec
     "instagram": {% if profile.instagram %}{{ profile.instagram | prepend: "https://www.instagram.com/" | append: "/" | jsonify }}{% else %}null{% endif %}
   },
   "projects": [{% for p in projects %}
-    {"title": {{ p.title | jsonify }}, "group": {{ p.group | jsonify }}, "status": {{ p.status | jsonify }}, "role": {{ p.role | jsonify }}, "private": {% if p.private %}true{% else %}false{% endif %}, "question": {{ p.question | jsonify }}, "summary": {{ p.summary | jsonify }}, "highlights": {{ p.highlights | jsonify }}, "tags": {{ p.tags | jsonify }}, "repo": {{ p.repo | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+    {"title": {{ p.title | jsonify }}, "slug": {{ p.slug | jsonify }}, "group": {{ p.group | jsonify }}, "status": {{ p.status | jsonify }}, "role": {{ p.role | jsonify }}, "private": {% if p.private %}true{% else %}false{% endif %}, "question": {{ p.question | jsonify }}, "summary": {{ p.summary | jsonify }}, "highlights": {{ p.highlights | jsonify }}, "tags": {{ p.tags | jsonify }}, "repo": {{ p.repo | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
   ],
   "news": [{% for n in news %}{"date": {{ n.date | date: "%Y-%m-%d" | jsonify }}, "title": {{ n.title | strip_html | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
   "tokens": {"sentence": {{ site.data.token_intro.sentence | jsonify }}, "tokenizer": {{ site.data.token_intro.tokenizer | jsonify }}, "items": [{% for t in site.data.token_intro.tokens %}[{{ t.text | jsonify }}, {{ t.id }}]{% unless forloop.last %}, {% endunless %}{% endfor %}]}

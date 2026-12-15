@@ -239,3 +239,32 @@ test("경로: 이 트리의 폴더에서만 시작할 수 있다", () => {
     assert.throws(() => fs.resolve("x", null), /read from a folder/);
     assert.throws(() => fs.resolve(undefined, root), /must be a string/);
 });
+
+// ----- lock -----
+
+test("잠금: lock() 뒤에는 깊은 폴더까지 add를 거부하고 트리는 그대로", () => {
+    const { fs, root, projects } = siteTree();
+    const deeper = projects.add(new Directory("deeper"));
+    assert.equal(fs.locked, false);
+    assert.equal(fs.lock(), fs);
+    assert.equal(fs.locked, true);
+    for (const folder of [root, projects, deeper]) {
+        assert.equal(folder.locked, true, folder.path());
+        const file = new File("new.txt", noop);
+        assert.throws(() => folder.add(file), /is read-only/, folder.path());
+        assert.equal(file.parent, null);
+        assert.equal(folder.get("new.txt"), null);
+    }
+    assert.equal(root.list().length, 5);
+    assert.equal(fs.lock(), fs);                     // locking again changes nothing
+});
+
+test("잠금: 잠긴 트리도 경로 해석은 그대로, 트리 밖 폴더는 잠기지 않음", () => {
+    const { fs } = siteTree();
+    const stray = new Directory("stray");
+    fs.lock();
+    assert.equal(where(fs, "../projects/ml-lab.md", fs.root.get("projects")), "~/projects/ml-lab.md");
+    assert.equal(stray.locked, false);
+    stray.add(new File("ok.txt", noop));
+    assert.equal(stray.list().length, 1);
+});

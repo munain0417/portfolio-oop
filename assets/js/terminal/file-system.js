@@ -14,6 +14,8 @@
 //     and the folder itself or one of its ancestors (the tree never loops). When it refuses, nothing changes
 //   - names are case-sensitive; only added entries are found ("constructor" is not a file)
 //   - list() returns a copy: changing it does not change the folder
+//   - once FileSystem.lock() has run, no folder in the tree accepts anything new: the tree the terminal
+//     shows is built once from the site data, and commands only read it
 //   - FileSystem.resolve never changes the tree; see its comment for the path rules
 
 export const HOME_NAME = "~";
@@ -29,9 +31,10 @@ function checkName(name) {
     if (name === "." || name === "..") throw new TypeError(`"${name}" is reserved for paths`);
 }
 
-// Set once by Entry's static block below. It is the only way to give an entry its parent, and only code in
+// Set once by the static blocks below. It is the only way to give an entry its parent, and only code in
 // this module can call it: so Directory.add is the one place that links an entry into the tree.
 let setParent;
+let lockFolder;
 
 export class Entry {
     #name;
@@ -61,8 +64,16 @@ export class Entry {
 
 export class Directory extends Entry {
     #children = new Map();
+    #locked = false;
+
+    static {
+        lockFolder = (folder) => { folder.#locked = true; };
+    }
 
     isDirectory() { return true; }
+
+    /** Whether this folder refuses new entries (see FileSystem.lock). */
+    get locked() { return this.#locked; }
 
     /** The entry with exactly this name in this folder, or null. */
     get(name) {
@@ -76,6 +87,7 @@ export class Directory extends Entry {
 
     /** Puts entry into this folder and returns it. Throws, changing nothing, if a rule above is broken. */
     add(entry) {
+        if (this.#locked) throw new Error(`${this.path()} is read-only`);
         if (!(entry instanceof Entry)) throw new TypeError("only a Directory or a File can be added to a folder");
         if (entry.parent) throw new Error(`${entry.name} is already in ${entry.parent.path()}`);
         for (let folder = this; folder; folder = folder.parent) {
@@ -111,6 +123,18 @@ export class FileSystem {
 
     /** The top folder, which is also home ("~"). */
     get root() { return this.#root; }
+
+    /** Makes every folder in the tree refuse new entries, for good. Returns this. */
+    lock() {
+        const lockAll = (folder) => {
+            lockFolder(folder);
+            folder.list().filter((entry) => entry.isDirectory()).forEach(lockAll);
+        };
+        lockAll(this.#root);
+        return this;
+    }
+
+    get locked() { return this.#root.locked; }
 
     /**
      * Finds the entry a path names, starting from the folder `from` (the root by default).
