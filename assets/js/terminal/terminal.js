@@ -14,6 +14,8 @@
 //   - lines entered before the data arrives are kept in the history but not run ("Loading...")
 //   - the screen and the history stay when the terminal is closed and opened again; the data is fetched once
 //     (again only if it never arrived), and once it has arrived, a later request, ok or failed, changes nothing
+//   - the prompt beside the input and the window title always show where Shell is (guest@munain0417:~/projects$);
+//     they are updated after every command. Closing and opening again keeps the folder, like the screen does
 import { CommandHistory } from "./history.js";
 import { createShell } from "./create-shell.js";
 import { DomOutput } from "./dom-output.js";
@@ -110,6 +112,7 @@ export class Terminal {
                 });
                 this.#output.clear();
                 this.#shell.greet(this.#output);
+                this.#showLocation();
             })
             .catch(() => {
                 if (this.#shell) return;   // another request already brought the data; keep its screen
@@ -140,7 +143,15 @@ export class Terminal {
             return;
         }
         this.#shell.execute(line, this.#output);
+        this.#showLocation();
         this.#output.scrollToEnd();
+    }
+
+    /** Puts Shell's current folder into the prompt beside the input and the window title. */
+    #showLocation() {
+        const { prompt, title } = this.#view;
+        prompt.textContent = this.#shell.prompt();
+        title.textContent = this.#shell.title();
     }
 
     #onInputKey(e) {
@@ -225,6 +236,7 @@ export class Terminal {
         const prompt = form.appendChild(this.#element("span", "term-prompt", promptFor(HOME)));
         const input = this.#element("input", "term-input");
         input.type = "text";
+        input.setAttribute("name", "command");   // a form field needs an id or a name (browser devtools warn otherwise)
         input.setAttribute("aria-label", "Terminal command");
         input.setAttribute("autocomplete", "off");
         input.setAttribute("autocapitalize", "off");
