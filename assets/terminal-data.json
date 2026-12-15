@@ -2,7 +2,7 @@
 layout: null
 ---
 {%- comment -%}
-Data for the terminal easter egg (assets/js/terminal.js), generated at build time from the
+Data for the terminal easter egg (assets/js/terminal/), generated at build time from the
 same sources the pages use (_data/profile.yml, _showcase/*.md, _news/*.md, _data/token_intro.yml),
 so nothing is written twice. Strings may contain HTML entities; the terminal decodes them.
 {%- endcomment -%}

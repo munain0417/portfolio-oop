@@ -199,6 +199,14 @@ export const SCENARIOS = [
         s.key("Tab", {}, s.closeButton);
         return { closeFocusedAfterShiftTab: closeFocused, inputFocusedAfterTab: s.focused === s.input };
     }),
+    S("close-focus", "단축키", "페이지 버튼에 포커스 → 버튼으로 열기 → Esc: 포커스가 버튼으로 돌아감", async (s) => {
+        s.key("Escape");
+        s.page.opener.focus();
+        await s.clickOpener();
+        const inputFocusedWhileOpen = s.focused === s.input;
+        s.key("Escape");
+        return { inputFocusedWhileOpen, focusBackOnOpener: s.focused === s.page.opener };
+    }),
     S("reopen", "단축키", "help → Esc → 다시 열기: 출력·기록 유지, 데이터 재요청 없음", async (s) => {
         s.submit("help");
         const linesBefore = s.text().length;

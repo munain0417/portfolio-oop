@@ -3885,6 +3885,17 @@
       }
     },
     {
+      "id": "close-focus",
+      "group": "단축키",
+      "description": "페이지 버튼에 포커스 → 버튼으로 열기 → Esc: 포커스가 버튼으로 돌아감",
+      "output": [],
+      "styled": [],
+      "observed": {
+        "inputFocusedWhileOpen": true,
+        "focusBackOnOpener": true
+      }
+    },
+    {
       "id": "reopen",
       "group": "단축키",
       "description": "help → Esc → 다시 열기: 출력·기록 유지, 데이터 재요청 없음",

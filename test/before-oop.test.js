@@ -1,10 +1,11 @@
-// Behaviour kept from before the refactoring.
+// Behaviour kept from before the refactoring: the new terminal must match what the old one did.
 // golden.json holds what the terminal at the git tag before-oop did in each scenario
 // (see test/fixtures/before-oop/record.js). Each implementation checked here must do exactly the same:
 // the same screen lines, the same styles and links, and the same observations (input value, open state, focus...).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { startTerminal } from "../assets/js/terminal/terminal.js";
 import { loadBeforeOop } from "./helpers/before-oop.js";
 import { SCENARIOS, runScenario } from "./helpers/scenarios.js";
 
@@ -33,3 +34,6 @@ let beforeOop = null;
 let skip = false;
 try { beforeOop = loadBeforeOop(); } catch (error) { skip = `git tag before-oop not available (${error.message.split("\n")[0]})`; }
 checkAgainstGolden("before-oop 코드가 golden.json을 그대로 재현한다", beforeOop, { skip });
+
+// The refactored terminal: the same 75 scenarios, the same expected results.
+checkAgainstGolden("리팩터링한 코드가 golden.json을 그대로 재현한다", startTerminal);

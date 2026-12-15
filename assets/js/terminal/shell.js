@@ -8,9 +8,14 @@
 //   - a blank line runs nothing; an unknown command prints "command not found" and runs nothing
 //   - commands get a context to work with and print only through the given output
 
-import { cmd, muted } from "./output.js";
+import { cmd, muted, strong } from "./output.js";
 
 const USER_AT_HOST = "guest@munain0417";
+export const HOME = "~";
+
+/** The prompt and the window title for a location; also used by Terminal before any Shell exists. */
+export const promptFor = (location) => `${USER_AT_HOST}:${location}$`;
+export const titleFor = (location) => `${USER_AT_HOST}: ${location}`;
 
 export class Shell {
     #registry;
@@ -25,9 +30,16 @@ export class Shell {
     }
 
     /** Where the user is, as shown in the prompt. (Always home until the file system arrives in step B.) */
-    location() { return "~"; }
-    prompt() { return `${USER_AT_HOST}:${this.location()}$`; }
-    title() { return `${USER_AT_HOST}: ${this.location()}`; }
+    location() { return HOME; }
+    prompt() { return promptFor(this.location()); }
+    title() { return titleFor(this.location()); }
+
+    /** The first lines shown once the terminal is ready. */
+    greet(output) {
+        output.line(strong("Welcome, guest."), " You found the terminal.");
+        output.line("Type ", cmd("help"), " to see what you can do here. ", muted("(Esc to close)"));
+        output.line("");
+    }
 
     /** Runs one line the user entered, printing into output. */
     execute(line, output) {
