@@ -13,6 +13,7 @@
 //     and never stays on the hidden input
 //   - lines entered before the data arrives are kept in the history but not run ("Loading...")
 //   - the screen and the history stay when the terminal is closed and opened again; the data is fetched once
+//     (again only if it never arrived), and once it has arrived, a later request, ok or failed, changes nothing
 import { CommandHistory } from "./history.js";
 import { createShell } from "./create-shell.js";
 import { DomOutput } from "./dom-output.js";
@@ -111,6 +112,7 @@ export class Terminal {
                 this.#shell.greet(this.#output);
             })
             .catch(() => {
+                if (this.#shell) return;   // another request already brought the data; keep its screen
                 this.#output.clear();
                 this.#output.line("Could not load terminal data. Please refresh and try again.");
             });

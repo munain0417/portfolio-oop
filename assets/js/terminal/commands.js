@@ -8,6 +8,7 @@
 //   text      TextCleaner for the data's strings
 //   registry  the CommandRegistry (help lists it)
 //   ui        what the page offers: close() and vista (window.siteVista or undefined)
+//   shell     the Shell running the command (step B: the current folder)
 import * as views from "./views.js";
 import { cmd, dir, muted, ok, strong } from "./output.js";
 

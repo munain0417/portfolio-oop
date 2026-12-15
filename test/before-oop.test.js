@@ -35,5 +35,5 @@ let skip = false;
 try { beforeOop = loadBeforeOop(); } catch (error) { skip = `git tag before-oop not available (${error.message.split("\n")[0]})`; }
 checkAgainstGolden("before-oop 코드가 golden.json을 그대로 재현한다", beforeOop, { skip });
 
-// The refactored terminal: the same 75 scenarios, the same expected results.
+// The refactored terminal: the same scenarios (all of SCENARIOS), the same expected results.
 checkAgainstGolden("리팩터링한 코드가 golden.json을 그대로 재현한다", startTerminal);
