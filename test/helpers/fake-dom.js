@@ -1,10 +1,11 @@
 // A tiny fake DOM with only the parts the terminal touches, so the terminal can run in Node.
 // It is not a browser: no CSS, layout, real focus rings or scrolling. Those are checked by hand.
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", times: "×" };
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", times: "\u00d7" };
 
 // What a browser does when it parses text written to innerHTML (enough for this site's data).
-function decodeEntities(s) {
+// Also the decoder the unit tests give to TextCleaner in place of the browser's.
+export function decodeEntities(s) {
     return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, e) => {
         if (e[0] !== "#") return ENTITIES[e] ?? match;
         const hex = e[1] === "x" || e[1] === "X";
