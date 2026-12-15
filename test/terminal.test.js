@@ -1,11 +1,9 @@
 // Terminal on a fake page, for cases outside the recorded scenarios (golden.json).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { startTerminal } from "../assets/js/terminal/terminal.js";
+import { SITE_DATA as DATA } from "./helpers/expected.js";
 import { createFakePage } from "./helpers/fake-dom.js";
-
-const DATA = JSON.parse(readFileSync(new URL("fixtures/before-oop/terminal-data.json", import.meta.url), "utf8"));
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 /** A fetch whose requests are answered by hand: requests[i].ok() or requests[i].fail(). */

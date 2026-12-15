@@ -2,8 +2,8 @@
 //
 // Rules (unchanged from before the refactoring):
 //   - the first word completes to a visible command name (case matters)
-//   - the second word completes to a file name, but only after a command, typed exactly, that declares
-//     an argument (cat and cd)
+//   - the second word completes to a name in home, but only after a command, typed exactly, that declares
+//     an argument (ls, cd, cat). Step B4 replaces this with completion of whole paths
 //   - nothing else is completed
 //   - one candidate: it replaces the word (a command name also gets a trailing space);
 //     several: they are listed and the input stays as it is; none: nothing happens
@@ -12,7 +12,7 @@ export class Completer {
     #registry;
     #fileNames;
 
-    /** fileNames: the names Tab offers after cat/cd, in order. */
+    /** fileNames: the names Tab offers after ls/cd/cat, in order. */
     constructor(registry, fileNames) {
         this.#registry = registry;
         this.#fileNames = [...fileNames];

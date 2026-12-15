@@ -8,20 +8,17 @@
 //   text      TextCleaner for the data's strings
 //   registry  the CommandRegistry (help lists it)
 //   ui        what the page offers: close() and vista (window.siteVista or undefined)
-//   shell     the Shell running the command (step B: the current folder)
+//   shell     the Shell running the command: its current folder (shell.directory), changeDirectory, location()
+//   fs        the FileSystem (file-system.js); paths are read from shell.directory
 import * as views from "./views.js";
 import { cmd, dir, muted, ok, strong } from "./output.js";
 
-// The files ls, cat and cd know about: name → what reading it shows. A name ending in "/" is a folder.
-// (These are still the old fixed names; step B replaces them with a real file tree.)
-export const FILES = new Map([
-    ["about.txt", views.about],
-    ["projects/", views.projects],
-    ["skills.txt", views.skills],
-    ["courses.txt", views.courses],
-    ["contact.txt", views.contact],
-]);
-const isFolder = (name) => name.endsWith("/");
+export const IS_A_DIRECTORY = "Is a directory";
+
+/** One line listing a folder, as ls has always printed it: each name followed by three spaces, folders with "/". */
+function listing(folder) {
+    return folder.list().map((entry) => entry.isDirectory() ? dir(entry.name + "/   ") : entry.name + "   ");
+}
 
 export const COMMANDS = [
     {
@@ -40,40 +37,67 @@ export const COMMANDS = [
     { name: "skills", description: "tools I use", execute: (args, context) => views.skills(context) },
     { name: "courses", description: "selected coursework", execute: (args, context) => views.courses(context) },
     { name: "contact", description: "how to reach me", execute: (args, context) => views.contact(context) },
-    { name: "clear", description: "clear the screen", execute: (args, { output }) => output.clear() },
-    { name: "exit", description: "close the terminal", execute: (args, { ui }) => ui.close() },
 
-    // ----- hidden -----
+    // ----- files (file-system.js) -----
     {
         name: "ls",
-        hidden: true,
-        execute(args, { output }) {
-            output.line(...[...FILES.keys()].map((name) => isFolder(name) ? dir(name + "   ") : name + "   "));
-        },
-    },
-    {
-        name: "cat",
-        hidden: true,
+        description: "list a folder",
         argument: "path",
-        execute(args, context) {
-            const { output } = context;
-            if (!args.length) { output.line("cat: missing file operand"); return; }
-            args.forEach((name) => {
-                if (!FILES.has(name)) output.line("cat: " + name + ": No such file or directory");
-                else if (isFolder(name)) output.line("cat: " + name + ": Is a directory");
-                else FILES.get(name)(context);
+        execute(args, { output, fs, shell }) {
+            if (!args.length) {
+                if (shell.directory.list().length) output.line(...listing(shell.directory));
+                return;
+            }
+            // With several paths, each folder's list gets a heading, and a blank line separates it from
+            // the names or lists before it (error lines don't count), as in a real shell.
+            let listed = false;
+            args.forEach((path) => {
+                const { entry, error } = fs.resolve(path, shell.directory);
+                if (error) { output.line(`ls: cannot access '${path}': ${error}`); return; }
+                if (!entry.isDirectory()) output.line(path);
+                else {
+                    if (args.length > 1) {
+                        if (listed) output.line("");
+                        output.line(path + ":");
+                    }
+                    if (entry.list().length) output.line(...listing(entry));
+                }
+                listed = true;
             });
         },
     },
     {
         name: "cd",
-        hidden: true,
-        argument: "path",
-        execute(args, context) {
-            if (args[0] === "projects" || args[0] === "projects/") views.projects(context);
-            else context.output.line(muted("There is only ~ here. It's a small house."));
+        description: "go to a folder (home if none)",
+        argument: "directory",
+        execute(args, { output, shell }) {
+            if (args.length > 1) { output.line("cd: too many arguments"); return; }
+            const path = args[0] ?? "~";
+            const { error } = shell.changeDirectory(path);
+            if (error) output.line(`cd: ${path}: ${error}`);
         },
     },
+    { name: "pwd", description: "show the current folder", execute: (args, { output, shell }) => output.line(shell.location()) },
+    {
+        name: "cat",
+        description: "show a file",
+        argument: "path",
+        execute(args, context) {
+            const { output, fs, shell } = context;
+            if (!args.length) { output.line("cat: missing file operand"); return; }
+            args.forEach((path) => {
+                const { entry, error } = fs.resolve(path, shell.directory);
+                if (error) output.line(`cat: ${path}: ${error}`);
+                else if (entry.isDirectory()) output.line(`cat: ${path}: ${IS_A_DIRECTORY}`);
+                else entry.write(context);
+            });
+        },
+    },
+
+    { name: "clear", description: "clear the screen", execute: (args, { output }) => output.clear() },
+    { name: "exit", description: "close the terminal", execute: (args, { ui }) => ui.close() },
+
+    // ----- hidden -----
     { name: "tokens", hidden: true, execute: (args, context) => views.tokens(context) },
     {
         name: "vista",

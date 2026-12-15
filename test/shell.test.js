@@ -2,35 +2,33 @@
 // the same lines entered, the same screen lines and styles expected.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { createShell } from "../assets/js/terminal/create-shell.js";
 import { COMMANDS } from "../assets/js/terminal/commands.js";
 import { TextCleaner } from "../assets/js/terminal/text.js";
+import { expectedNow, INTENDED, SITE_DATA as DATA } from "./helpers/expected.js";
 import { decodeEntities } from "./helpers/fake-dom.js";
 import { MemoryOutput } from "./helpers/memory-output.js";
 import { SCENARIOS } from "./helpers/scenarios.js";
 
-const fixture = (name) => JSON.parse(readFileSync(new URL(`fixtures/before-oop/${name}`, import.meta.url), "utf8"));
-const DATA = fixture("terminal-data.json");
-const golden = new Map(fixture("golden.json").scenarios.map((s) => [s.id, s]));
+const mark = (id) => (INTENDED.has(id) ? " [의도적 변경]" : "");
 
 /** A shell on a copy of the data, with a fake page side that records what commands asked of it. */
-function setUp({ vista = true, data = structuredClone(DATA), commands } = {}) {
+function setUp({ vista = true, data = structuredClone(DATA), commands, log } = {}) {
     const page = { closed: 0, vistaOn: false };
     const ui = {
         close: () => { page.closed++; },
         vista: vista ? { set: (on) => (page.vistaOn = on), toggle: () => (page.vistaOn = !page.vistaOn) } : undefined,
     };
-    const shell = createShell({ data, text: new TextCleaner(decodeEntities), ui, commands });
+    const shell = createShell({ data, text: new TextCleaner(decodeEntities), ui, commands, log });
     return { shell, page, data, output: new MemoryOutput() };
 }
 
-test("기존 동작 유지: 명령 시나리오가 golden.json과 같은 화면을 만든다", async (t) => {
+test("기존 동작 유지: 명령 시나리오가 golden.json(또는 의도적 변경)과 같은 화면을 만든다", async (t) => {
     for (const scenario of SCENARIOS.filter((s) => s.lines)) {
-        await t.test(`${scenario.id}: ${scenario.description}`, () => {
+        await t.test(`${scenario.id}: ${scenario.description}${mark(scenario.id)}`, () => {
             const { shell, page, output } = setUp(scenario.page);
             scenario.lines.forEach((line) => shell.execute(line, output));
-            const expected = golden.get(scenario.id);
+            const expected = expectedNow(scenario.id);
             assert.deepEqual(output.text(), expected.output);
             assert.deepEqual(output.styled(), expected.styled);
             if ("vistaOn" in expected.observed) assert.equal(page.vistaOn, expected.observed.vistaOn);
@@ -39,12 +37,12 @@ test("기존 동작 유지: 명령 시나리오가 golden.json과 같은 화면�
     }
 });
 
-test("기존 동작 유지: Tab 시나리오가 golden.json과 같은 입력값·후보 출력을 만든다", async (t) => {
+test("기존 동작 유지: Tab 시나리오가 golden.json(또는 의도적 변경)과 같은 입력값·후보 출력을 만든다", async (t) => {
     for (const scenario of SCENARIOS.filter((s) => s.typed !== undefined && !s.page)) {
-        await t.test(`${scenario.id}: ${scenario.description}`, () => {
+        await t.test(`${scenario.id}: ${scenario.description}${mark(scenario.id)}`, () => {
             const { shell, output } = setUp();
             const value = shell.complete(scenario.typed, output);
-            const expected = golden.get(scenario.id);
+            const expected = expectedNow(scenario.id);
             assert.equal(value, expected.observed.input);
             assert.deepEqual(output.text(), expected.output);
             assert.deepEqual(output.styled(), expected.styled);
@@ -105,7 +103,7 @@ test("명령은 context로 필요한 것을 받는다 (전역 변수를 쓰지 �
     const { shell, data, output } = setUp({ commands: [probe] });
     shell.execute("PROBE  one   two ", output);
     assert.deepEqual(received.args, ["one", "two"]);
-    assert.deepEqual(Object.keys(received.context).sort(), ["data", "output", "registry", "shell", "text", "ui"]);
+    assert.deepEqual(Object.keys(received.context).sort(), ["data", "fs", "output", "registry", "shell", "text", "ui"]);
     assert.equal(received.context.output, output);
     assert.equal(received.context.data, data);
     assert.equal(received.context.shell, shell);

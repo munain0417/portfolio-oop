@@ -7,7 +7,11 @@
 //   - the first word is the command (case ignored), the rest are its arguments; runs of spaces separate words
 //   - a blank line runs nothing; an unknown command prints "command not found" and runs nothing
 //   - commands get a context to work with and print only through the given output
+//   - a command that throws does not stop the terminal: Shell prints one line about it and reports the error
+//   - the current folder is always a folder of the file tree. Only changeDirectory changes it, and only
+//     after the whole path has been read: a refused change leaves it where it was
 
+import { NOT_A_DIRECTORY } from "./file-system.js";
 import { cmd, muted, strong } from "./output.js";
 
 const USER_AT_HOST = "guest@munain0417";
@@ -21,16 +25,40 @@ export class Shell {
     #registry;
     #completer;
     #services;
+    #fs;
+    #directory;
+    #log;
 
-    /** data: terminal-data.json, text: TextCleaner, ui: { close(), vista } */
-    constructor({ registry, completer, data, text, ui }) {
+    /**
+     * data: terminal-data.json, text: TextCleaner, ui: { close(), vista }, fs: the FileSystem (built from data),
+     * log: where errors in commands are reported ({ error() }, the browser console by default)
+     */
+    constructor({ registry, completer, data, text, ui, fs, log = console }) {
         this.#registry = registry;
         this.#completer = completer;
-        this.#services = { data, text, ui, registry };
+        this.#fs = fs;
+        this.#directory = fs.root;
+        this.#log = log;
+        this.#services = { data, text, ui, registry, fs };
     }
 
-    /** Where the user is, as shown in the prompt. (Always home until the file system arrives in step B.) */
-    location() { return HOME; }
+    /** The current folder (a Directory of the file tree). */
+    get directory() { return this.#directory; }
+
+    /**
+     * Makes the folder `path` names (read from the current folder) the current folder.
+     * Returns { entry } on success, or { error } and stays where it was.
+     */
+    changeDirectory(path) {
+        const result = this.#fs.resolve(path, this.#directory);
+        if (result.error) return result;
+        if (!result.entry.isDirectory()) return { error: NOT_A_DIRECTORY };
+        this.#directory = result.entry;
+        return result;
+    }
+
+    /** Where the user is, as shown in the prompt and by pwd: "~", "~/projects". */
+    location() { return this.#directory.path(); }
     prompt() { return promptFor(this.location()); }
     title() { return titleFor(this.location()); }
 
@@ -51,7 +79,12 @@ export class Shell {
             output.line("command not found: " + words[0] + ". Type ", cmd("help"), ".");
             return;
         }
-        command.execute(words.slice(1), { ...this.#services, output, shell: this });
+        try {
+            command.execute(words.slice(1), { ...this.#services, output, shell: this });
+        } catch (error) {
+            output.line(command.name + ": something went wrong. ", muted("(details in the browser console)"));
+            this.#log.error(error);
+        }
     }
 
     /**
