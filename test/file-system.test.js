@@ -268,3 +268,48 @@ test("잠금: 잠긴 트리도 경로 해석은 그대로, 트리 밖 폴더는 
     stray.add(new File("ok.txt", noop));
     assert.equal(stray.list().length, 1);
 });
+
+// ----- completion -----
+
+test("경로 완성: 마지막 / 뒤의 글자로 시작하는 항목, 앞부분은 입력한 그대로", () => {
+    const { fs, root, projects } = siteTree();
+    assert.deepEqual(fs.complete("a", root), ["about.txt"]);
+    assert.deepEqual(fs.complete("projects/m", root), ["projects/ml-lab.md"]);
+    assert.deepEqual(fs.complete("~/pro", projects), ["~/projects/"]);
+    assert.deepEqual(fs.complete("../p", projects), ["../projects/"]);
+    assert.deepEqual(fs.complete("./c", root), ["./courses.txt", "./contact.txt"]);
+    assert.deepEqual(fs.complete("/s", projects), ["/skills.txt"]);
+    assert.deepEqual(fs.complete("projects", root), ["projects/"]);              // a folder ends with "/"
+});
+
+test("경로 완성: 빈 조각이면 그 폴더의 모든 항목을 추가한 순서대로", () => {
+    const { fs, root, projects } = siteTree();
+    assert.deepEqual(fs.complete("", root), ["about.txt", "projects/", "skills.txt", "courses.txt", "contact.txt"]);
+    assert.deepEqual(fs.complete("", projects),
+        ["jepa-latent-dimensions.md", "cardiovascular-disease-prediction.md", "ml-lab.md"]);
+    assert.deepEqual(fs.complete("projects/", root),
+        ["projects/jepa-latent-dimensions.md", "projects/cardiovascular-disease-prediction.md", "projects/ml-lab.md"]);
+});
+
+test("경로 완성: directoriesOnly면 폴더만", () => {
+    const { fs, root, projects } = siteTree();
+    assert.deepEqual(fs.complete("", root, { directoriesOnly: true }), ["projects/"]);
+    assert.deepEqual(fs.complete("a", root, { directoriesOnly: true }), []);
+    assert.deepEqual(fs.complete("", projects, { directoriesOnly: true }), []);
+});
+
+test("경로 완성: 앞부분이 폴더가 아니거나 없으면 후보 없음, 대소문자 구분", () => {
+    const { fs, root } = siteTree();
+    for (const partial of ["about.txt/", "about.txt/x", "nope/", "nope/a", "P", "Projects/", "~", "x"]) {
+        assert.deepEqual(fs.complete(partial, root), [], partial);
+    }
+});
+
+test("경로 완성: 트리를 바꾸지 않고, 이 트리의 폴더에서만 시작", () => {
+    const { fs, root } = siteTree();
+    const copy = fs.complete("", root);
+    copy.push("injected");
+    assert.equal(root.list().length, 5);
+    assert.throws(() => fs.complete("a", new FileSystem().root), /not in this file system/);
+    assert.throws(() => fs.complete(null, root), /must be a string/);
+});

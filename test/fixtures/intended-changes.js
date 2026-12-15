@@ -97,4 +97,18 @@ export const INTENDED_CHANGES = [
         id: "cd-file", step: "B3", why: "파일로는 이동할 수 없음, 폴더 그대로",
         expected: { ...screen(echo("cd about.txt"), line("cd: about.txt: Not a directory")), observed: {} },
     },
+
+    // ----- Tab completes paths -----
+    {
+        id: "tab-cat-dir", step: "B4", why: "Tab이 폴더 안까지 들어가 projects/의 파일 3개를 후보로 보여 줌 (이름만, 예전 후보 줄과 같은 모양)",
+        expected: {
+            ...screen(tabLine("cat projects/"),
+                line(muted("jepa-latent-dimensions.md   cardiovascular-disease-prediction.md   ml-lab.md"))),
+            observed: tabbed("cat projects/"),
+        },
+    },
+    {
+        id: "tab-third", step: "B4", why: "두 번째 단어만이 아니라 마지막 단어를 완성 (cat은 파일을 여러 개 받음)",
+        expected: { ...screen(), observed: tabbed("cat about.txt skills.txt") },
+    },
 ];

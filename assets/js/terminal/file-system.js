@@ -16,7 +16,7 @@
 //   - list() returns a copy: changing it does not change the folder
 //   - once FileSystem.lock() has run, no folder in the tree accepts anything new: the tree the terminal
 //     shows is built once from the site data, and commands only read it
-//   - FileSystem.resolve never changes the tree; see its comment for the path rules
+//   - FileSystem.resolve and FileSystem.complete never change the tree; see their comments for the path rules
 
 export const HOME_NAME = "~";
 export const NO_SUCH_FILE = "No such file or directory";
@@ -167,6 +167,28 @@ export class FileSystem {
         }
         if (path.endsWith(SEPARATOR) && !current.isDirectory()) return { error: NOT_A_DIRECTORY };
         return { entry: current };
+    }
+
+    /**
+     * The ways `partial` can be finished: the paths of the entries whose name starts with what follows the last
+     * "/", in the folder that the part up to that "/" names (read like resolve; nothing if that is not a folder).
+     * Folders end with "/". Only the last piece is completed; what was typed before it is kept as typed.
+     *   complete("projects/m")  → ["projects/ml-lab.md"]      complete("~/pro") → ["~/projects/"]
+     *   complete("", from)      → every entry of `from`, in order
+     * directoriesOnly: offer folders only (for cd). Names are case-sensitive. Never changes the tree.
+     */
+    complete(partial, from = this.#root, { directoriesOnly = false } = {}) {
+        if (typeof partial !== "string") throw new TypeError("a path must be a string");
+        this.#checkInTree(from);
+        const cut = partial.lastIndexOf(SEPARATOR) + 1;
+        const typedFolder = partial.slice(0, cut);
+        const start = partial.slice(cut);
+        // typedFolder is "" (the folder `from`) or ends with "/", so resolve gives a folder or an error, never a file
+        const { entry: folder, error } = this.resolve(typedFolder, from);
+        if (error) return [];
+        return folder.list()
+            .filter((entry) => entry.name.startsWith(start) && (!directoriesOnly || entry.isDirectory()))
+            .map((entry) => typedFolder + entry.name + (entry.isDirectory() ? SEPARATOR : ""));
     }
 
     /** A path is read from a folder of this tree; anything else is a mistake in the calling code. */

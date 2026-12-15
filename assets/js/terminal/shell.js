@@ -92,7 +92,7 @@ export class Shell {
      * prints the typed line and the candidates into output and returns the value unchanged.
      */
     complete(value, output) {
-        const result = this.#completer.complete(value);
+        const result = this.#completer.complete(value, this.#directory);
         if (result === null) return value;
         if (result.candidates) {
             output.line({ text: this.prompt(), style: "prompt" }, " " + value);

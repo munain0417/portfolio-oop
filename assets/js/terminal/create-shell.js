@@ -15,8 +15,6 @@ export function createShell({ data, text, ui, commands = COMMANDS, log = console
     const registry = new CommandRegistry();
     commands.forEach((command) => registry.register(command));
     const fs = buildFileTree(data, { warn: (message) => log.warn(message) });
-    // Until path completion arrives (step B4), Tab offers the names in home, as it always did.
-    const homeNames = fs.root.list().map((entry) => entry.name + (entry.isDirectory() ? "/" : ""));
-    const completer = new Completer(registry, homeNames);
+    const completer = new Completer(registry, fs);
     return new Shell({ registry, completer, data, text, ui, fs, log });
 }
