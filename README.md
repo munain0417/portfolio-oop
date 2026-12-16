@@ -60,23 +60,74 @@ npm test
 | `assets/terminal-data.json` | Jekyll이 사이트 데이터(`_data/`, `_showcase/` 등)로 만드는 터미널용 데이터 |
 | `test/` | 테스트. `fixtures/before-oop/golden.json`이 리팩터링 전 기록, `fixtures/intended-changes.js`가 의도적 변경 목록 |
 
-**사이트를 로컬에서 미리 보기** (원래 사이트 README의 방법. 이번 작업에서는 로컬에 Jekyll을 설치하지 않고 배포본으로 확인했습니다)
-
-```bash
-bundle config set --local path vendor/bundle
-bundle install
-bundle exec jekyll serve
-```
-
-그다음 <http://127.0.0.1:4000/portfolio-oop/>를 엽니다(`_config.yml`의 `baseurl`이 `/portfolio-oop`).
-
 ## 3. 객체의 담당과 협력
 
-(C2에서 작성)
+주요 객체는 아래 여섯입니다. 화면(DOM)을 다루는 것은 `Terminal`과 표 밑의 `DomOutput`뿐이고, 나머지는 DOM 없이 동작해서 Node에서 그대로 테스트합니다.
+
+| 객체 (파일) | 가진 상태 | 하는 일 | 지키는 규칙 |
+|---|---|---|---|
+| `Terminal` (`terminal.js`, 페이지 전용) | 열림 여부, 화면 요소 | 키 입력을 받아 `Shell`에 넘기고, 실행 뒤 프롬프트·창 제목 갱신 | 열린 동안 포커스가 터미널 밖으로 나가지 않음, 닫으면 원래 자리로 |
+| `Shell` (`shell.js`) | **현재 폴더** | `execute(줄)`: 줄을 나눠 명령을 찾아 실행. `changeDirectory`, `complete`(Tab) | 현재 폴더는 항상 트리 안의 폴더. 거부된 이동은 상태를 바꾸지 않음 |
+| `CommandRegistry` (`command-registry.js`) | 이름 → 명령 (`Map`) | `register`, `find`(대소문자 무시) | 모양이 틀리거나 이름이 겹치는 명령 거부. 잠근 뒤에는 등록 거부 |
+| 명령 17개 (`commands.js`) | 없음 | `execute(args, context)` | 출력은 받은 `output`으로만 (DOM을 모름) |
+| `FileSystem` (`file-system.js`) | 루트(= 홈 `~`) | `resolve(경로, 시작 폴더)` → 항목 또는 오류 | `~`·`/`·`.`·`..`·상대 경로 규칙. 트리를 바꾸지 않음 |
+| `Directory`·`File` ← `Entry` (`file-system.js`) | 이름, 부모 / 자식들 / 내용 함수 | `path()`, `isDirectory()` / `get`·`list`·`add` / `write` | 잘못된 이름은 만들 때 거부. `add`는 겹치는 이름과 고리를 거부. `list()`는 복사본 |
+
+그 밖에 `CommandHistory`(↑/↓ 기록. 빈 줄은 저장 안 함, 최대 50개), `Completer`(Tab에서 무엇을 완성할지 결정), `buildFileTree`(사이트 데이터로 잠긴 트리를 만드는 함수),
+`DomOutput`·테스트용 `MemoryOutput`(출력 조각을 화면 또는 배열에 씀)이 있습니다.
+
+**`cd ../projects` 한 번의 협력** (홈 `~`에서 입력. 루트의 부모는 루트라서 `..`은 홈에 머뭅니다)
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant T as Terminal
+    participant H as CommandHistory
+    participant S as Shell
+    participant R as CommandRegistry
+    participant C as cd 명령
+    participant F as FileSystem
+    participant O as Output
+    U->>T: cd ../projects (Enter)
+    T->>H: add(줄)
+    T->>S: execute(줄, output)
+    S->>O: command(프롬프트 ~, 줄)
+    S->>R: find("cd")
+    R-->>S: cd 명령
+    S->>C: execute(["../projects"], context)
+    C->>S: changeDirectory("../projects")
+    S->>F: resolve("../projects", 현재 폴더)
+    alt 폴더를 찾음
+        F-->>S: projects 폴더
+        Note over S: 현재 폴더 = ~/projects (상태를 바꾸는 곳은 여기뿐)
+        S-->>C: 성공 (출력 없음)
+    else 없는 경로이거나 파일
+        F-->>S: 오류, 또는 파일
+        S-->>C: 오류 (현재 폴더 그대로)
+        C->>O: line("cd: ../projects: ...")
+    end
+    T->>S: prompt(), title()
+    Note over T: 입력 줄 옆 프롬프트와 창 제목을 ~/projects로
+```
+
+`Terminal`은 줄을 받아 넘기고 화면만 갱신합니다. `cd` 명령은 경로를 직접 해석하지 않고 `Shell`에 이동을 요청하고, `Shell`은 상태가 없는 `FileSystem.resolve`에 경로를 읽게 합니다.
+`resolve`가 결과를 다 만든 뒤 그것이 폴더일 때만 현재 폴더에 대입하므로, 실패한 요청이 상태를 바꿀 틈이 없습니다.
 
 ## 4. 적용한 객체지향 개념
 
-(C2에서 작성)
+- **캡슐화**: 상태는 `#` 비공개 필드에 두고 메서드로만 바꿉니다. 현재 폴더는 `Shell.changeDirectory`만, 항목의 부모는 `Directory.add`만 바꿀 수 있고,
+  `Directory.list()`와 `CommandHistory.lines()`는 복사본을 돌려줍니다. 조립이 끝나면 `FileSystem`과 `CommandRegistry`를 잠가서(`lock()`),
+  명령이 `context`로 받은 트리와 명령 목록은 읽기만 할 수 있습니다.
+- **상속은 `Entry`에만**: 폴더와 파일은 이름 규칙 검사, 부모, `path()` 계산을 **같은 코드로** 씁니다. 그래서 그 코드를 기반 클래스 `Entry`에 한 번만 두었고, `Entry`는 직접 만들 수 없습니다. 달라지는 것은 담는 것(`Directory`는 다른 항목, `File`은 읽었을 때 보여 줄 내용 함수)뿐입니다.
+- **다형성은 `isDirectory()` 하나**: `Directory`는 `true`, `File`은 `false`를 답하고, `resolve`·`complete`·`changeDirectory`·`ls`·`cat`이 이 답으로 갈라집니다.
+  처리를 항목 쪽 메서드로 더 옮기지 않은 이유는, 같은 "폴더인가?"에 대한 반응이 명령마다 다르기 때문입니다. `cat`은 폴더면 `Is a directory`, `cd`는 폴더가 아니면 `Not a directory`,
+  `ls`는 폴더면 목록을, 파일이면 이름을 찍습니다. 그래서 항목은 종류만 답하고 판단은 명령이 합니다.
+- **명령에는 기반 클래스를 두지 않음**: 17개 명령은 `{ name, description, hidden, argument, execute }`라는 **모양만** 같고 나눠 쓸 구현이 없습니다.
+  대신 `CommandRegistry.register`가 등록할 때 모양을 검사해서, 잘못된 명령은 객체들을 조립하는 단계(`createShell`)에서 바로 거부됩니다. 새 명령은 `commands.js`에 객체 하나를 더하면 되고,
+  `pwd`가 그렇게 추가한 예입니다.
+- **의존성 주입**: 바깥 세계는 직접 찾지 않고 받습니다. `Terminal`은 만들 때 `document`·`window`·`fetch`를, `TextCleaner`는 HTML 엔티티 디코더를 받고,
+  명령은 실행할 때 `context`로 `output`과 `ui`(`close`, `vista`)를 받습니다(`window`를 직접 쓰지 않음).
+  그래서 같은 `Shell`과 명령을 테스트에서는 가짜 DOM과 `MemoryOutput`으로 실행합니다([5장](#5-중요한-설계-결정)).
 
 ## 5. 중요한 설계 결정
 
