@@ -22,7 +22,8 @@ plugins:
 
 # Exclude from processing.
 # Setting this list replaces Jekyll's defaults, so they are repeated here
-# (Gemfile ... vendor/ruby/), followed by the test setup, which is not part of the site.
+# (Gemfile ... vendor/ruby/), followed by the test setup and the assignment write-up (README.md, docs),
+# which are read on GitHub and are not part of the site.
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -34,6 +35,8 @@ exclude:
   - package.json
   - test
   - notes
+  - README.md
+  - docs
 
 # timezone: Asia/Shanghai
 
