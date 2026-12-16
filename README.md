@@ -63,7 +63,8 @@ npm test
 그 밖에 `CommandHistory`(↑/↓ 기록. 빈 줄은 저장 안 함, 최대 50개), `Completer`(Tab에서 무엇을 완성할지 결정), `buildFileTree`(사이트 데이터로 잠긴 트리를 만드는 함수),
 `DomOutput`·테스트용 `MemoryOutput`(출력 조각을 화면 또는 배열에 씀)이 있습니다.
 
-**`cd ../projects` 한 번의 협력** (홈 `~`에서 입력. 루트의 부모는 루트라서 `..`은 홈에 머뭅니다)
+<details>
+<summary><b><code>cd ../projects</code> 한 번의 협력 그림</b> (홈 <code>~</code>에서 입력. 루트의 부모는 루트라서 <code>..</code>은 홈에 머뭅니다) — 펼치기</summary>
 
 ```mermaid
 sequenceDiagram
@@ -96,6 +97,8 @@ sequenceDiagram
     T->>S: prompt(), title()
     Note over T: 입력 줄 옆 프롬프트와 창 제목을 ~/projects로
 ```
+
+</details>
 
 `Terminal`은 줄을 받아 넘기고 화면만 갱신합니다. `cd` 명령은 경로를 직접 해석하지 않고 `Shell`에 이동을 요청하고, `Shell`은 상태가 없는 `FileSystem.resolve`에 경로를 읽게 합니다.
 
@@ -130,7 +133,8 @@ sequenceDiagram
 - **자동 테스트**: `npm test` 344개 통과(2026-12-16). 객체 단위 테스트와 함께, 가짜 DOM 위에서 페이지의 `Terminal`까지 실행해 화면 줄·입력값·포커스를 확인합니다
 - **브라우저 테스트**: 배포 페이지에서 정해 둔 절차를 직접 실행했습니다(2026-12-15). 리팩터링 뒤 18단계(A5), 파일 시스템 뒤 15단계(B5) 모두 정상([`docs/manual-check.md`](docs/manual-check.md)).
 
-**대표 확인 사례** (전체 사례는 [`docs/verification.md`](docs/verification.md))
+<details>
+<summary><b>대표 확인 사례 5개</b>: 정상·경계·예외·상태 유지·확장 — 펼치기</summary>
 
 | 분류 | 입력·요청 조건 | 예상 결과 | 실제 확인 결과 (근거) |
 |---|---|---|---|
@@ -139,6 +143,10 @@ sequenceDiagram
 | 예외 | `~/projects`에서 `cd nope`, `cd ../about.txt` | 오류 한 줄(`No such file or directory` / `Not a directory`), 현재 폴더와 프롬프트는 그대로 | 예상대로. 테스트 "거부 + 상태 유지: 없는 경로로 cd → 오류, 현재 폴더 그대로", "거부 + 상태 유지: 파일로 cd → Not a directory, 현재 폴더 그대로", 브라우저 B5-8 |
 | 상태 유지 | 모든 명령을 여러 인자로 실행 | 원본 사이트 데이터와 파일 트리가 바뀌지 않음 | 예상대로. 테스트 "상태 유지: 모든 명령을 실행해도 원본 데이터는 바뀌지 않는다", "상태 유지: 파일 명령을 실행해도 트리와 원본 데이터는 그대로" |
 | 확장 | 사이트 데이터에 프로젝트 하나 추가 | 코드 수정 없이 `ls`·`cat`·Tab에 새 파일이 나타남 | 예상대로. 테스트 "확장: 데이터에 프로젝트를 하나 넣으면 코드 수정 없이 ls·cat에 나타난다", "확장: 데이터에 프로젝트를 하나 넣으면 Tab 후보에도 나타난다" |
+
+</details>
+
+전체 확인 사례는 [`docs/verification.md`](docs/verification.md)에 있습니다.
 
 **변경 전후에 유지된 동작**
 - 리팩터링 전 코드(`before-oop`)를 가짜 DOM 위에서 실행해 시나리오 76개의 결과를 `golden.json`에 기록했습니다. 같은 시나리오를 새 코드로 돌려 비교합니다(테스트 "리팩터링한 코드: 의도적 변경을 뺀 모든 시나리오가 golden.json과 같다")
